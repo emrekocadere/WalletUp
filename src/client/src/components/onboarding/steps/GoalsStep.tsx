@@ -35,13 +35,13 @@ export const GoalsStep = ({ selectedGoals, onGoalToggle }: GoalsStepProps) => {
             onClick={() => onGoalToggle(goal.id)}
             className={`p-4 rounded-xl border transition-all ${
               selectedGoals.includes(goal.id)
-                ? 'border-primary-500/50 bg-primary-500/10'
-                : 'border-slate-700 bg-slate-800/30 hover:border-slate-600'
+                ? 'border-purple-400/50 bg-purple-500/10'
+                : 'border-white/10 bg-white/5 hover:border-white/20'
             }`}
           >
             {selectedGoals.includes(goal.id) && (
               <div className="flex justify-end mb-1">
-                <div className="w-4 h-4 bg-primary-500 rounded-lg flex items-center justify-center">
+                <div className="w-4 h-4 bg-purple-500 rounded-lg flex items-center justify-center">
                   <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                   </svg>

@@ -37,8 +37,8 @@ export const SelectCombobox = ({ options, value, onChange, placeholder = 'Select
     <div ref={ref} className="relative w-full">
       <div
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-full px-5 py-4 bg-slate-800/30 border rounded-xl cursor-pointer transition-all ${
-          isOpen ? 'border-purple-500/50 bg-slate-800/50' : 'border-slate-700 hover:border-slate-600'
+        className={`w-full px-5 py-4 bg-white/5 border rounded-xl cursor-pointer transition-all ${
+          isOpen ? 'border-purple-400/50 bg-white/10' : 'border-white/10 hover:border-white/20'
         }`}
       >
         <div className="flex items-center gap-3">
@@ -58,7 +58,7 @@ export const SelectCombobox = ({ options, value, onChange, placeholder = 'Select
       </div>
 
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-slate-800 border border-slate-700 rounded-xl shadow-2xl z-50 max-h-80 overflow-y-auto">
+        <div className="absolute top-full left-0 right-0 mt-2 bg-[#161c31] border border-white/10 rounded-xl shadow-2xl z-50 max-h-80 overflow-y-auto">
           <div className="p-2">
             {filtered.map((opt) => (
               <button
@@ -70,8 +70,8 @@ export const SelectCombobox = ({ options, value, onChange, placeholder = 'Select
                 }}
                 className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-all ${
                   value === opt.value
-                    ? 'bg-purple-500/10 border border-purple-500/50'
-                    : 'border border-transparent hover:bg-slate-700/50'
+                    ? 'bg-purple-500/10 border border-purple-400/50'
+                    : 'border border-transparent hover:bg-white/10'
                 }`}
               >
                 {opt.icon && <span className="text-2xl">{opt.icon}</span>}

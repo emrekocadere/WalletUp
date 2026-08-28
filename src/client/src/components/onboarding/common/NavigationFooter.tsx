@@ -21,12 +21,12 @@ export const NavigationFooter = ({
 }: NavigationFooterProps) => {
   const { t } = useTranslation('onboarding');
   return (
-    <div className="border-t border-slate-700 p-6 flex justify-between items-center bg-slate-800/30">
+    <div className="border-t border-white/10 p-6 flex justify-between items-center bg-white/5">
       <button
         onClick={onBack}
         disabled={currentStep === 0 || isLoading}
-        className={`px-4 py-2 font-semibold rounded-lg transition-all ${
-          currentStep === 0 ? 'invisible' : 'text-gray-400 hover:text-white hover:bg-slate-700 disabled:opacity-50'
+        className={`px-4 py-2 font-semibold rounded-xl transition-all ${
+          currentStep === 0 ? 'invisible' : 'text-gray-400 hover:text-white hover:bg-white/10 disabled:opacity-50'
         }`}
       >
         ← {t('navigation.back')}
@@ -36,7 +36,7 @@ export const NavigationFooter = ({
         <button
           onClick={onNext}
           disabled={isLoading}
-          className="px-6 py-2 bg-primary-500 hover:bg-primary-600 text-white font-semibold rounded-lg transition-all disabled:opacity-50"
+          className="px-6 py-2 bg-purple-500 hover:bg-purple-700 text-white font-semibold rounded-xl transition-all disabled:opacity-50"
         >
           {currentStep === 0 ? t('navigation.getStarted') : t('navigation.continue')} →
         </button>
@@ -44,7 +44,7 @@ export const NavigationFooter = ({
         <button
           onClick={onComplete}
           disabled={!canProceed || isLoading}
-          className="px-6 py-2 bg-primary-500 hover:bg-primary-600 disabled:bg-slate-700 disabled:text-gray-500 disabled:cursor-not-allowed text-white font-semibold rounded-lg transition-all flex items-center gap-2"
+          className="px-6 py-2 bg-purple-500 hover:bg-purple-700 disabled:bg-gray-500 disabled:cursor-not-allowed text-white font-semibold rounded-xl transition-all flex items-center gap-2"
         >
           {isLoading ? (
             <>

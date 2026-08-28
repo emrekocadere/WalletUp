@@ -163,20 +163,27 @@ export const OnboardingPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-4">
-      <div className="w-full max-w-2xl">
+    <div className="min-h-screen bg-[#0d1224] flex items-center justify-center p-4 relative overflow-hidden">
+      {/* Background orbs */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full bg-purple-700/15 blur-[120px]" />
+        <div className="absolute -bottom-32 -right-32 w-[400px] h-[400px] rounded-full bg-indigo-600/10 blur-[100px]" />
+        <div className="absolute inset-0 opacity-[0.025]" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)', backgroundSize: '60px 60px' }} />
+      </div>
+
+      <div className="relative z-10 w-full max-w-2xl">
 
                 <div className="text-center mb-8">
-          <img 
-            src="/Logo2.svg" 
-            alt="WalletUp Logo" 
+          <img
+            src="/Logo2.svg"
+            alt="WalletUp Logo"
             className=" w-40 mx-auto object-contain"
           />
         </div>
         <ProgressIndicator currentStep={step} totalSteps={totalSteps} />
 
 
-        <div className="bg-slate-800/50 backdrop-blur-xl rounded-2xl border border-slate-700 overflow-hidden">
+        <div className="bg-white/5 backdrop-blur-2xl rounded-3xl border border-white/10 shadow-2xl overflow-hidden">
           <div className="p-8 min-h-[400px] flex flex-col">
             {step === 0 && <WelcomeStep />}
 

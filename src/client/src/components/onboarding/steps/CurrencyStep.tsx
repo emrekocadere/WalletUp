@@ -31,7 +31,7 @@ export const CurrencyStep = ({ currencies, selectedCurrency, onCurrencyChange }:
           />
         ) : (
           <div className="text-center text-gray-400 py-8">
-            <div className="animate-spin w-6 h-6 border-2 border-primary-500 border-t-transparent rounded-full mx-auto mb-2"></div>
+            <div className="animate-spin w-6 h-6 border-2 border-purple-500 border-t-transparent rounded-full mx-auto mb-2"></div>
             {t('currencyStep.loading')}
           </div>
         )}

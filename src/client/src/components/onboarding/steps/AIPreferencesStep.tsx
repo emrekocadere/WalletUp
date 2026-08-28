@@ -24,18 +24,18 @@ export const AIPreferencesStep = ({ aiPreferences, onAIPreferencesChange, curren
 
       <div className="space-y-6 max-w-md mx-auto">
 
-        <div className="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
+        <div className="bg-white/5 rounded-xl p-4 border border-white/10">
           <label className="text-white font-semibold text-sm mb-3 block">{t('aiPreferencesStep.occupationLabel')}</label>
           <input
             type="text"
             placeholder={t('aiPreferencesStep.occupationPlaceholder')}
             value={aiPreferences.occupation}
             onChange={(e) => handleInputChange('occupation', e.target.value)}
-            className="w-full px-3 py-2 bg-slate-700/50 border border-slate-600 rounded-lg text-white placeholder-gray-500 focus:border-primary-400/50 focus:outline-none transition-colors"
+            className="w-full px-3 py-2 bg-white/5 border border-white/20 rounded-xl text-white placeholder-gray-500 focus:border-purple-400/50 focus:outline-none transition-colors"
           />
         </div>
 
-        <div className="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
+        <div className="bg-white/5 rounded-xl p-4 border border-white/10">
           <label className="text-white font-semibold text-sm mb-3 block">{t('aiPreferencesStep.incomeLabel')}</label>
           <div className="relative">
             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
@@ -46,7 +46,7 @@ export const AIPreferencesStep = ({ aiPreferences, onAIPreferencesChange, curren
               placeholder={t('aiPreferencesStep.incomePlaceholder')}
               value={aiPreferences.incomeRange || ''}
               onChange={(e) => handleInputChange('incomeRange', e.target.value)}
-              className="w-full pl-9 pr-3 py-2 bg-slate-700/50 border border-slate-600 rounded-lg text-white placeholder-gray-500 focus:border-primary-400/50 focus:outline-none transition-colors"
+              className="w-full pl-9 pr-3 py-2 bg-white/5 border border-white/20 rounded-xl text-white placeholder-gray-500 focus:border-purple-400/50 focus:outline-none transition-colors"
               min="0"
             />
           </div>
