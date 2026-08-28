@@ -36,6 +36,9 @@ public class IdentityService(
     {
         var user= mapper.Map<ApplicationUser>(command);
 
+        user.Name = user.Name.Trim();
+        user.Surname = user.Surname.Trim();
+        user.Email = user.Email?.Trim();
         user.UserName = user.Email;
 
         var identityResult = await userManager.CreateAsync(user, command.Password);
