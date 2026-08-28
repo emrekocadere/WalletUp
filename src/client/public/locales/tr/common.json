@@ -120,6 +120,7 @@
     "noTransactions": "Henüz işlem yok",
     "noTransactionsSubtitle": "Bir hesap oluşturun ve ilk işleminizi ekleyin",
     "noDescription": "Açıklama yok",
+    "untitledTransaction": "Başlıksız",
     "uncategorized": "Kategorisiz",
     "unknownType": "Bilinmiyor",
     "spendingByCategory": "Kategoriye Göre Harcama"

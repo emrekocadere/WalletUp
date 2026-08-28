@@ -120,6 +120,7 @@
     "noTransactions": "No transactions yet",
     "noTransactionsSubtitle": "Create an account and add your first transaction",
     "noDescription": "No description",
+    "untitledTransaction": "Untitled",
     "uncategorized": "Uncategorized",
     "unknownType": "Unknown",
     "spendingByCategory": "Spending by Category"

@@ -108,6 +108,7 @@
     "noTransactions": "Nog geen transacties",
     "noTransactionsSubtitle": "Maak een rekening aan en voeg je eerste transactie toe",
     "noDescription": "Geen omschrijving",
+    "untitledTransaction": "Zonder titel",
     "uncategorized": "Niet gecategoriseerd",
     "unknownType": "Onbekend",
     "spendingByCategory": "Uitgaven per categorie"

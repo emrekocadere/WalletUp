@@ -108,6 +108,7 @@
     "noTransactions": "Ainda não há transações",
     "noTransactionsSubtitle": "Crie uma conta e adicione a sua primeira transação",
     "noDescription": "Sem descrição",
+    "untitledTransaction": "Sem título",
     "uncategorized": "Sem categoria",
     "unknownType": "Desconhecido",
     "spendingByCategory": "Despesas por categoria"

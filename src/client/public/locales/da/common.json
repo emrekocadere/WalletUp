@@ -102,6 +102,7 @@
     "noTransactions": "Ingen transaktioner endnu",
     "noTransactionsSubtitle": "Opret en konto og tilføj din første transaktion",
     "noDescription": "Ingen beskrivelse",
+    "untitledTransaction": "Uden titel",
     "uncategorized": "Ikke kategoriseret",
     "unknownType": "Ukendt",
     "spendingByCategory": "Forbrug efter kategori"

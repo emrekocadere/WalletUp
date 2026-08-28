@@ -102,6 +102,7 @@
     "noTransactions": "Ei vielä tapahtumia",
     "noTransactionsSubtitle": "Luo tili ja lisää ensimmäinen tapahtumasi",
     "noDescription": "Ei kuvausta",
+    "untitledTransaction": "Nimetön",
     "uncategorized": "Luokittelematon",
     "unknownType": "Tuntematon",
     "spendingByCategory": "Kulut luokittain"

@@ -102,6 +102,7 @@
     "noTransactions": "Engar færslur ennþá",
     "noTransactionsSubtitle": "Stofnaðu reikning og bættu við fyrstu færslunni þinni",
     "noDescription": "Engin lýsing",
+    "untitledTransaction": "Ónefnt",
     "uncategorized": "Óflokkað",
     "unknownType": "Óþekkt",
     "spendingByCategory": "Eyðsla eftir flokki"
