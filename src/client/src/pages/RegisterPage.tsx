@@ -8,23 +8,22 @@ import { setCredentials } from '@/store/slices/authSlice';
 import type { RegisterRequest } from '@/types/auth.types';
 import type { ApiError } from '@/types/common.types';
 import { PageLoader } from '@/components/common/PageLoader';
+import toast from 'react-hot-toast';
 
 export const RegisterPage = () => {
   const { t } = useTranslation('auth');
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   const handleRegister = async (data: RegisterRequest) => {
     setIsLoading(true);
-    setError(null);
     try {
       const response = await authApi.register(data);
 
       if (!response.isSuccess) {
         // API başarısız - hata mesajı göster
-        setError(response.error?.description || t('register.genericError'));
+        toast.error(response.error?.description || t('register.genericError'));
         return;
       }
 
@@ -37,7 +36,7 @@ export const RegisterPage = () => {
       }
     } catch (err) {
       const apiError = err as ApiError;
-      setError(apiError.message || t('register.genericError'));
+      toast.error(apiError.message || t('register.genericError'));
     } finally {
       setIsLoading(false);
     }
@@ -75,7 +74,7 @@ export const RegisterPage = () => {
               <p className="text-gray-500 text-sm">{t('register.subtitleCard')}</p>
             </div>
 
-            <RegisterForm onSubmit={handleRegister} isLoading={isLoading} error={error} />
+            <RegisterForm onSubmit={handleRegister} isLoading={isLoading} />
 
             <div className="mt-7 pt-6 border-t border-white/8">
               <p className="text-center text-sm text-gray-500">
