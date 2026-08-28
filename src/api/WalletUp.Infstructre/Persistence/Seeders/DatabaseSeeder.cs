@@ -58,25 +58,25 @@ public class DatabaseSeeder(CashCatDbContext db)
         await db.SaveChangesAsync();
     }
 
+    private static readonly string[] CountryNames =
+    [
+        "Albania", "Andorra", "Austria", "Belarus", "Belgium", "Bosnia and Herzegovina",
+        "Bulgaria", "Croatia", "Cyprus", "Czech Republic", "Denmark", "Estonia",
+        "Finland", "France", "Germany", "Greece", "Hungary", "Iceland", "Ireland",
+        "Italy", "Latvia", "Liechtenstein", "Lithuania", "Luxembourg", "Malta",
+        "Moldova", "Monaco", "Montenegro", "Netherlands", "North Macedonia", "Norway",
+        "Poland", "Portugal", "Romania", "Russia", "San Marino", "Serbia", "Slovakia",
+        "Slovenia", "Spain", "Sweden", "Switzerland", "Turkey", "Ukraine",
+        "United Kingdom", "Vatican City",
+        "United States", "Canada"
+    ];
+
     private async Task SeedCountriesAsync()
     {
-        if (await db.Countries.AnyAsync())
-        {
-            return;
-        }
+        var existingNames = await db.Countries.Select(c => c.Name).ToListAsync();
+        var missingNames = CountryNames.Except(existingNames);
 
-        db.Countries.AddRange(
-            new Country { Name = "Germany" },
-            new Country { Name = "France" },
-            new Country { Name = "Italy" },
-            new Country { Name = "Spain" },
-            new Country { Name = "Netherlands" },
-            new Country { Name = "Belgium" },
-            new Country { Name = "Switzerland" },
-            new Country { Name = "Austria" },
-            new Country { Name = "Poland" },
-            new Country { Name = "Greece" }
-        );
+        db.Countries.AddRange(missingNames.Select(name => new Country { Name = name }));
 
         await db.SaveChangesAsync();
     }
