@@ -57,7 +57,7 @@ public class TransferMoneyCommandHandler(
 
         var amountCredited = request.Amount * rate;
 
-        var transferCategory = await dbContext.Categories.FirstOrDefaultAsync(x => x.Name == "Transfer", cancellationToken);
+        var transferCategory = await dbContext.Categories.FirstOrDefaultAsync(x => x.Name == Domain.Entities.Category.TransferName, cancellationToken);
         var expenseType = await dbContext.TransactionTypes.FirstOrDefaultAsync(x => x.Name == "expense", cancellationToken);
         var incomeType = await dbContext.TransactionTypes.FirstOrDefaultAsync(x => x.Name == "income", cancellationToken);
 

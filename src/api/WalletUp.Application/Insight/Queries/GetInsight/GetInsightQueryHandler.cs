@@ -46,7 +46,7 @@ public class GetInsightQueryHandler(
         var transactions = await dbContext.Transactions
             .AsNoTracking()
             .Include(x => x.Account)
-            .Where(x => x.Account!.UserId == userId)
+            .Where(x => x.Account!.UserId == userId && x.Category!.Name != Domain.Entities.Category.TransferName)
             .Include(x => x.TransactionType)
             .Include(x => x.Category)
             .ToListAsync(cancellationToken);
