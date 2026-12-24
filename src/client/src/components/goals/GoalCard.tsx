@@ -52,19 +52,19 @@ export const GoalCard = ({ goal, onAddMoney, onEdit, onDelete }: GoalCardProps) 
   ];
 
   return (
-    <div className={`bg-white/5 backdrop-blur-xl p-6 rounded-2xl border border-white/10 hover:border-primary-400/30 transition-colors ${isDeleting ? 'opacity-50 pointer-events-none' : ''}`}>
+    <div className={`bg-surface p-6 rounded-2xl border border-line hover:border-accent/30 transition-colors ${isDeleting ? 'opacity-50 pointer-events-none' : ''}`}>
       <div className="flex items-start justify-between mb-4">
         <div>
           <h3 className="text-xl font-bold text-white mb-1">{goal.title}</h3>
           {goal.description && (
-            <p className="text-sm text-gray-400 mt-1">{goal.description}</p>
+            <p className="text-sm text-ink-muted mt-1">{goal.description}</p>
           )}
         </div>
         <div className="relative">
           {isDeleting ? (
             <div className="flex items-center justify-center">
               <div className="animate-spin">
-                <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 text-ink-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 12a8 8 0 018-8V0c4.418 0 8 3.582 8 8h-4m0 6a8 8 0 01-8 8v-4c4.418 0 8-3.582 8-8h-4z" />
                 </svg>
               </div>
@@ -77,10 +77,10 @@ export const GoalCard = ({ goal, onAddMoney, onEdit, onDelete }: GoalCardProps) 
 
       <div className="mb-4">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-sm text-gray-400">{t('goalCard.progress')}</span>
+          <span className="text-sm text-ink-muted">{t('goalCard.progress')}</span>
           <span className="text-sm font-bold text-white">{progress.toFixed(1)}%</span>
         </div>
-        <div className="w-full h-3 bg-white/10 rounded-full overflow-hidden">
+        <div className="w-full h-3 bg-surface-raised rounded-full overflow-hidden">
           <div
             className={`h-full bg-green-500 transition-all duration-500`}
             style={{ width: `${Math.max(0, Math.min(progress, 100))}%` }}
@@ -90,13 +90,13 @@ export const GoalCard = ({ goal, onAddMoney, onEdit, onDelete }: GoalCardProps) 
 
       <div className="space-y-2 mb-4">
         <div className="flex items-center justify-between">
-          <span className="text-sm text-gray-400">{t('goalCard.current')}</span>
+          <span className="text-sm text-ink-muted">{t('goalCard.current')}</span>
           <span className="text-sm font-bold text-white">
             {currencySymbol}{formatNumber(currentAmount)}
           </span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-sm text-gray-400">{t('goalCard.target')}</span>
+          <span className="text-sm text-ink-muted">{t('goalCard.target')}</span>
           <span className="text-sm font-bold text-white">
             {currencySymbol}{formatNumber(targetAmount)}
           </span>
@@ -106,7 +106,7 @@ export const GoalCard = ({ goal, onAddMoney, onEdit, onDelete }: GoalCardProps) 
       <div className="flex gap-2 mt-4">
         <button
           onClick={() => onAddMoney?.(goal.id)}
-          className="flex-1 px-4 py-2 bg-purple-500/15 border border-purple-500/40 hover:bg-purple-500/25 text-purple-300 text-sm font-semibold rounded-lg transition-colors"
+          className="flex-1 px-4 py-2 bg-accent/15 border border-accent/40 hover:bg-accent/25 text-accent-soft text-sm font-semibold rounded-lg transition-colors"
         >
           {t('goalCard.addMoney')}
         </button>

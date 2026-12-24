@@ -37,8 +37,8 @@ export const SelectCombobox = ({ options, value, onChange, placeholder = 'Select
     <div ref={ref} className="relative w-full">
       <div
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-full px-5 py-4 bg-white/5 border rounded-xl cursor-pointer transition-all ${
-          isOpen ? 'border-purple-400/50 bg-white/10' : 'border-white/10 hover:border-white/20'
+        className={`w-full px-5 py-4 bg-surface border rounded-xl cursor-pointer transition-all ${
+          isOpen ? 'border-accent/50 bg-surface-raised' : 'border-line hover:border-accent-soft/40'
         }`}
       >
         <div className="flex items-center gap-3">
@@ -49,16 +49,16 @@ export const SelectCombobox = ({ options, value, onChange, placeholder = 'Select
             onChange={(e) => setSearch(e.target.value)}
             onFocus={() => setIsOpen(true)}
             placeholder={placeholder}
-            className="flex-1 bg-transparent outline-none text-white placeholder-gray-400 text-lg font-medium"
+            className="flex-1 bg-transparent outline-none text-white placeholder-ink-faint text-lg font-medium"
           />
-          <svg className={`w-5 h-5 text-gray-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className={`w-5 h-5 text-ink-muted transition-transform ${isOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
           </svg>
         </div>
       </div>
 
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-[#161c31] border border-white/10 rounded-xl shadow-2xl z-50 max-h-80 overflow-y-auto">
+        <div className="absolute top-full left-0 right-0 mt-2 bg-surface border border-line rounded-xl shadow-2xl z-50 max-h-80 overflow-y-auto">
           <div className="p-2">
             {filtered.map((opt) => (
               <button
@@ -70,14 +70,14 @@ export const SelectCombobox = ({ options, value, onChange, placeholder = 'Select
                 }}
                 className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-all ${
                   value === opt.value
-                    ? 'bg-purple-500/10 border border-purple-400/50'
-                    : 'border border-transparent hover:bg-white/10'
+                    ? 'bg-accent/10 border border-accent/50'
+                    : 'border border-transparent hover:bg-line'
                 }`}
               >
                 {opt.icon && <span className="text-2xl">{opt.icon}</span>}
                 <span className="text-white font-semibold">{opt.label}</span>
                 {value === opt.value && (
-                  <svg className="w-5 h-5 text-purple-400 ml-auto" fill="currentColor" viewBox="0 0 20 20">
+                  <svg className="w-5 h-5 text-accent-soft ml-auto" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                   </svg>
                 )}

@@ -98,3 +98,13 @@ export const getCurrencySymbol = (currencyCode: string = 'USD'): string => {
     return commonSymbols[currencyCode] || currencyCode;
   }
 };
+
+export const formatWhole = (amount: number, currency = 'USD') => {
+  try {
+    return new Intl.NumberFormat(currentLocale(), { style: 'currency', currency, maximumFractionDigits: 0, minimumFractionDigits: 0 }).format(amount);
+  } catch {
+    return `${currency} ${Math.round(amount)}`;
+  }
+};
+
+export const formatCompact = (value: number) => formatNumber(value, { notation: 'compact', maximumFractionDigits: 1 });

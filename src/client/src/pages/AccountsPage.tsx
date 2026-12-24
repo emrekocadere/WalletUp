@@ -48,7 +48,7 @@ export const AccountsPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#0d1224]">
+    <div className="min-h-screen bg-app">
       <Header />
 
       <main className="lg:ml-64">
@@ -56,14 +56,14 @@ export const AccountsPage = () => {
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">{t('accountsPage.title')}</h1>
-              <p className="text-sm sm:text-base text-gray-400 mt-1">
+              <p className="text-sm sm:text-base text-ink-muted mt-1">
                 {t('accountsPage.subtitle')}
               </p>
             </div>
             <button
               type="button"
               onClick={() => setIsAddModalOpen(true)}
-              className="px-4 sm:px-6 py-2.5 sm:py-3 bg-purple-500 hover:bg-purple-700 text-white text-sm sm:text-base font-semibold rounded-xl transition-colors"
+              className="px-4 sm:px-6 py-2.5 sm:py-3 bg-accent hover:bg-accent-hover text-white text-sm sm:text-base font-semibold rounded-xl transition-colors"
             >
               {t('accountsPage.addAccount')}
             </button>

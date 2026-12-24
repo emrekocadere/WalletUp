@@ -6,7 +6,7 @@ import { Footer } from '../components/home/Footer';
 
 export const HomePage = () => {
   return (
-    <div className="min-h-screen bg-[#0d1224] relative overflow-x-hidden">
+    <div className="min-h-screen bg-app relative overflow-x-hidden">
       {/* Subtle noise/texture overlay */}
       <div
         className="pointer-events-none fixed inset-0 z-0 opacity-[0.015]"

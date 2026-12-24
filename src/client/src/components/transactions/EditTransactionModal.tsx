@@ -25,8 +25,8 @@ interface EditTransactionModalProps {
   onShowToast?: (message: string, type: 'success' | 'error') => void;
 }
 
-const inputClass = "w-full px-4 py-2.5 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500";
-const selectClass = "w-full px-4 py-2.5 bg-slate-800/80 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary-500";
+const inputClass = "w-full px-4 py-2.5 bg-surface-raised border border-line rounded-lg text-white placeholder-ink-faint focus:outline-none focus:ring-2 focus:ring-accent-bright";
+const selectClass = "w-full px-4 py-2.5 bg-surface-raised border border-line rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-accent-bright";
 
 export const EditTransactionModal = ({
   isOpen,
@@ -90,17 +90,17 @@ export const EditTransactionModal = ({
   if (!isOpen || !transaction) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-slate-900 border border-white/10 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6">
+    <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+      <div className="bg-surface border border-line rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl font-bold text-white">{t('editModal.title')}</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-white">✕</button>
+          <button onClick={onClose} className="text-ink-muted hover:text-white">✕</button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm text-gray-300 mb-1">{t('editModal.type')}</label>
+              <label className="block text-sm text-ink-muted mb-1">{t('editModal.type')}</label>
               <select value={transactionTypeId} onChange={(e) => setTransactionTypeId(e.target.value)} required className={selectClass}>
                 {transactionTypes.map((type: { id: string; name: string }) => (
                   <option key={type.id} value={type.id}>{type.name}</option>
@@ -108,23 +108,23 @@ export const EditTransactionModal = ({
               </select>
             </div>
             <div>
-              <label className="block text-sm text-gray-300 mb-1">{t('editModal.amount')}</label>
+              <label className="block text-sm text-ink-muted mb-1">{t('editModal.amount')}</label>
               <input type="number" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} required className={inputClass} />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm text-gray-300 mb-1">{t('editModal.titleLabel')}</label>
+            <label className="block text-sm text-ink-muted mb-1">{t('editModal.titleLabel')}</label>
             <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} className={inputClass} />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-300 mb-1">{t('editModal.description')}</label>
+            <label className="block text-sm text-ink-muted mb-1">{t('editModal.description')}</label>
             <textarea rows={2} value={description} onChange={(e) => setDescription(e.target.value)} className={inputClass + " resize-none"} />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-300 mb-1">{t('editModal.category')}</label>
+            <label className="block text-sm text-ink-muted mb-1">{t('editModal.category')}</label>
             <select value={categoryId} onChange={(e) => setCategoryId(e.target.value)} required className={selectClass}>
               <option value="">{t('editModal.selectCategory')}</option>
               {categories.map((cat) => (
@@ -134,15 +134,15 @@ export const EditTransactionModal = ({
           </div>
 
           <div>
-            <label className="block text-sm text-gray-300 mb-1">{t('editModal.date')}</label>
+            <label className="block text-sm text-ink-muted mb-1">{t('editModal.date')}</label>
             <input type="date" value={date} onChange={(e) => setDate(e.target.value)} required className={inputClass} />
           </div>
 
           <div className="flex gap-3 pt-2">
-            <button type="button" onClick={onClose} disabled={isSubmitting} className="flex-1 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-xl disabled:opacity-50">
+            <button type="button" onClick={onClose} disabled={isSubmitting} className="flex-1 px-4 py-2.5 bg-surface-raised hover:bg-line text-white rounded-xl disabled:opacity-50">
               {t('editModal.cancel')}
             </button>
-            <button type="submit" disabled={isSubmitting} className="flex-1 px-4 py-2.5 bg-purple-500 hover:bg-purple-700 text-white rounded-xl disabled:opacity-50">
+            <button type="submit" disabled={isSubmitting} className="flex-1 px-4 py-2.5 bg-accent hover:bg-accent-hover text-white rounded-xl disabled:opacity-50">
               {isSubmitting ? t('editModal.submitting') : t('editModal.submit')}
             </button>
           </div>

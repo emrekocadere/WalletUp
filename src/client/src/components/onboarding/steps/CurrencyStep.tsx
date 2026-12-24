@@ -14,7 +14,7 @@ export const CurrencyStep = ({ currencies, selectedCurrency, onCurrencyChange }:
     <div className="flex-1">
       <div className="mb-6 text-center">
         <h2 className="text-2xl font-bold text-white mb-2">{t('currencyStep.title')}</h2>
-        <p className="text-gray-400">{t('currencyStep.subtitle')}</p>
+        <p className="text-ink-muted">{t('currencyStep.subtitle')}</p>
       </div>
 
       <div className="max-w-md mx-auto">
@@ -30,8 +30,8 @@ export const CurrencyStep = ({ currencies, selectedCurrency, onCurrencyChange }:
             icon="💱"
           />
         ) : (
-          <div className="text-center text-gray-400 py-8">
-            <div className="animate-spin w-6 h-6 border-2 border-purple-500 border-t-transparent rounded-full mx-auto mb-2"></div>
+          <div className="text-center text-ink-muted py-8">
+            <div className="animate-spin w-6 h-6 border-2 border-accent border-t-transparent rounded-full mx-auto mb-2"></div>
             {t('currencyStep.loading')}
           </div>
         )}

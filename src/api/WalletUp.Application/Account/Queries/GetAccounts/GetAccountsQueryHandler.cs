@@ -59,6 +59,7 @@ public class GetAccountsQueryHandler(
                 ? 1d
                 : (await exchangeRateService.GetRatesAsync($"{accountDto.Currency.Iso4217Code}{preferredCurrency}", 1)).Value;
 
+            accountDto.RateToPreferred = rate > 0 ? rate : null;
             totalBalanceBasedOnPreferredCurrency += accountDto.Balance * rate;
         }
 

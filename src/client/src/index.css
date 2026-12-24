@@ -4,7 +4,27 @@
 
 @layer base {
   body {
-    @apply bg-gray-50 text-gray-900 antialiased;
+    @apply bg-app text-ink antialiased font-sans;
+  }
+
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid theme('colors.accent.soft');
+    outline-offset: 2px;
+  }
+
+  /* Keep page content clear of the mobile bottom navigation */
+  @media (max-width: 1023px) {
+    body:has([data-bottom-nav]) main {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 

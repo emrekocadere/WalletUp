@@ -132,7 +132,7 @@ export const RecurringTransactionsPage = () => {
   if (isLoading) return <PageLoader message={t('page.loading')} />;
 
   return (
-    <div className="min-h-screen bg-[#0d1224]">
+    <div className="min-h-screen bg-app">
       <Header />
 
       <main className="lg:ml-64">
@@ -143,13 +143,13 @@ export const RecurringTransactionsPage = () => {
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">
                 {t('page.title')}
               </h1>
-              <p className="text-sm sm:text-base text-gray-400">
+              <p className="text-sm sm:text-base text-ink-muted">
                 {t('page.subtitle')}
               </p>
             </div>
             <button
               onClick={() => handleOpenModal()}
-              className="flex items-center gap-2 px-4 py-2 bg-purple-500 hover:bg-purple-700 text-white text-sm font-medium rounded-lg transition-colors flex-shrink-0"
+              className="flex items-center gap-2 px-4 py-2 bg-accent hover:bg-accent-hover text-white text-sm font-medium rounded-lg transition-colors flex-shrink-0"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -160,15 +160,15 @@ export const RecurringTransactionsPage = () => {
 
           {/* Summary stats */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-            <div className="bg-slate-800/50 border border-slate-700/50 rounded-xl p-4">
-              <p className="text-xs text-slate-400 mb-1">{t('stats.active')}</p>
+            <div className="bg-surface border border-line rounded-xl p-4">
+              <p className="text-xs text-ink-muted mb-1">{t('stats.active')}</p>
               <p className="text-2xl font-bold text-white">
                 {recurringTransactions.filter(t => t.isActive).length}
               </p>
             </div>
-            <div className="bg-slate-800/50 border border-slate-700/50 rounded-xl p-4">
-              <p className="text-xs text-slate-400 mb-1">{t('stats.monthlyCommitment')}</p>
-              <p className="text-2xl font-bold text-green-400">
+            <div className="bg-surface border border-line rounded-xl p-4">
+              <p className="text-xs text-ink-muted mb-1">{t('stats.monthlyCommitment')}</p>
+              <p className="text-2xl font-bold text-income">
                 {currencySymbol}
                 {formatNumber(
                   recurringTransactions
@@ -178,9 +178,9 @@ export const RecurringTransactionsPage = () => {
                 )}
               </p>
             </div>
-            <div className="bg-slate-800/50 border border-slate-700/50 rounded-xl p-4">
-              <p className="text-xs text-slate-400 mb-1">{t('stats.totalActive')}</p>
-              <p className="text-2xl font-bold text-purple-400">
+            <div className="bg-surface border border-line rounded-xl p-4">
+              <p className="text-xs text-ink-muted mb-1">{t('stats.totalActive')}</p>
+              <p className="text-2xl font-bold text-accent-soft">
                 {currencySymbol}
                 {formatNumber(
                   recurringTransactions
@@ -194,14 +194,14 @@ export const RecurringTransactionsPage = () => {
 
           {/* Recurring transactions list */}
           {recurringTransactions.length === 0 ? (
-            <div className="bg-slate-800/50 border border-slate-700/50 rounded-xl p-12 text-center">
-              <svg className="w-12 h-12 text-slate-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="bg-surface border border-line rounded-xl p-12 text-center">
+              <svg className="w-12 h-12 text-ink-faint mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
               </svg>
-              <p className="text-slate-400 mb-4">{t('empty.message')}</p>
+              <p className="text-ink-muted mb-4">{t('empty.message')}</p>
               <button
                 onClick={() => handleOpenModal()}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-purple-500 hover:bg-purple-700 text-white text-sm font-medium rounded-lg transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-accent hover:bg-accent-hover text-white text-sm font-medium rounded-lg transition-colors"
               >
                 {t('empty.cta')}
               </button>

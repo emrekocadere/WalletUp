@@ -23,8 +23,8 @@ export const Pagination = ({ page, totalPages, totalCount, pageSize, onPageChang
   );
 
   return (
-    <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 sm:px-6 py-4 border-t border-slate-700/50">
-      <p className="text-sm text-gray-400">
+    <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 sm:px-6 py-4 border-t border-line">
+      <p className="text-sm text-ink-muted">
         {t('pagination.range', { start: rangeStart, end: rangeEnd, total: totalCount })}
       </p>
 
@@ -33,7 +33,7 @@ export const Pagination = ({ page, totalPages, totalCount, pageSize, onPageChang
           <button
             onClick={() => onPageChange(page - 1)}
             disabled={page <= 1}
-            className="px-3 py-1.5 text-sm rounded-lg text-gray-300 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent transition-colors"
+            className="px-3 py-1.5 text-sm rounded-lg text-ink-muted hover:bg-line disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent transition-colors"
           >
             {t('pagination.previous')}
           </button>
@@ -43,13 +43,13 @@ export const Pagination = ({ page, totalPages, totalCount, pageSize, onPageChang
             const showEllipsis = prev !== undefined && n - prev > 1;
             return (
               <span key={n} className="flex items-center">
-                {showEllipsis && <span className="px-1.5 text-gray-500">…</span>}
+                {showEllipsis && <span className="px-1.5 text-ink-faint">…</span>}
                 <button
                   onClick={() => onPageChange(n)}
                   className={`w-8 h-8 text-sm rounded-lg transition-colors ${
                     n === page
-                      ? 'bg-purple-500 text-white font-semibold'
-                      : 'text-gray-300 hover:bg-white/10'
+                      ? 'bg-accent text-white font-semibold'
+                      : 'text-ink-muted hover:bg-line'
                   }`}
                 >
                   {n}
@@ -61,7 +61,7 @@ export const Pagination = ({ page, totalPages, totalCount, pageSize, onPageChang
           <button
             onClick={() => onPageChange(page + 1)}
             disabled={page >= totalPages}
-            className="px-3 py-1.5 text-sm rounded-lg text-gray-300 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent transition-colors"
+            className="px-3 py-1.5 text-sm rounded-lg text-ink-muted hover:bg-line disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent transition-colors"
           >
             {t('pagination.next')}
           </button>

@@ -69,27 +69,27 @@ export const FeaturesSection = () => {
       <div className="max-w-3xl mx-auto">
         {/* Section header */}
         <div className="mb-14">
-          <p className="font-mono text-xs tracking-[0.25em] text-purple-400/80 uppercase mb-4">
+          <p className="font-mono text-xs tracking-[0.25em] text-accent-soft uppercase mb-4">
             {t('featuresSection.eyebrow')}
           </p>
           <h2 className="text-4xl md:text-5xl font-black text-white tracking-tight leading-[1.1]">
-            {t('featuresSection.titlePrefix')}<span className="text-purple-400 italic">{t('featuresSection.titleEmphasis')}</span>{t('featuresSection.titleSuffix')}
+            {t('featuresSection.titlePrefix')}<span className="text-accent-soft italic">{t('featuresSection.titleEmphasis')}</span>{t('featuresSection.titleSuffix')}
           </h2>
-          <p className="text-gray-400 text-lg mt-4 max-w-md">
+          <p className="text-ink-muted text-lg mt-4 max-w-md">
             {t('featuresSection.subtitle')}
           </p>
         </div>
 
         {/* Ledger */}
-        <div className="rounded-3xl border border-white/10 bg-white/[0.02] overflow-hidden">
+        <div className="rounded-3xl border border-line bg-surface overflow-hidden">
           {items.map((item, i) => (
             <div
               key={item.key}
-              className={`group flex items-start gap-4 sm:gap-5 px-5 sm:px-7 py-6 transition-colors hover:bg-white/[0.03] ${
-                i !== items.length - 1 ? 'border-b border-white/10' : ''
+              className={`group flex items-start gap-4 sm:gap-5 px-5 sm:px-7 py-6 transition-colors hover:bg-surface-raised ${
+                i !== items.length - 1 ? 'border-b border-line' : ''
               }`}
             >
-              <div className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center text-gray-500 group-hover:text-purple-400 group-hover:border-purple-400/30 transition-colors">
+              <div className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-line bg-surface flex items-center justify-center text-ink-faint group-hover:text-accent-soft group-hover:border-accent/30 transition-colors">
                 <svg className="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                   {item.icon}
                 </svg>
@@ -98,9 +98,9 @@ export const FeaturesSection = () => {
               <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
                 <div>
                   <h3 className="text-base font-bold text-white mb-1">{t(`featuresSection.items.${item.key}.name`)}</h3>
-                  <p className="text-sm text-gray-400 leading-relaxed max-w-md">{t(`featuresSection.items.${item.key}.description`)}</p>
+                  <p className="text-sm text-ink-muted leading-relaxed max-w-md">{t(`featuresSection.items.${item.key}.description`)}</p>
                 </div>
-                <span className="font-mono text-xs text-gray-600 group-hover:text-purple-400/70 transition-colors whitespace-nowrap flex-shrink-0">
+                <span className="font-mono text-xs text-ink-faint group-hover:text-accent-soft transition-colors whitespace-nowrap flex-shrink-0">
                   {item.path}
                 </span>
               </div>

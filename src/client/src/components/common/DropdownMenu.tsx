@@ -41,7 +41,7 @@ export const DropdownMenu = ({ items, menuItems, isOpen: controlledIsOpen, onOpe
     <div className="relative" ref={menuRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="text-gray-400 hover:text-white transition-colors"
+        className="text-ink-muted hover:text-white transition-colors"
       >
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
@@ -49,7 +49,7 @@ export const DropdownMenu = ({ items, menuItems, isOpen: controlledIsOpen, onOpe
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-48 bg-slate-800 border border-white/10 rounded-lg shadow-xl z-10 overflow-hidden">
+        <div className="absolute right-0 mt-2 w-48 bg-surface border border-line rounded-lg shadow-xl z-10 overflow-hidden">
           {finalMenuItems.map((item, index) => (
             <button
               key={index}
@@ -63,8 +63,8 @@ export const DropdownMenu = ({ items, menuItems, isOpen: controlledIsOpen, onOpe
               }}
               className={`w-full px-4 py-3 text-left transition-colors flex items-center gap-3 ${
                 item.variant === 'danger'
-                  ? 'text-red-400 hover:bg-red-500/10'
-                  : 'text-white hover:bg-white/10'
+                  ? 'text-expense hover:bg-expense/10'
+                  : 'text-white hover:bg-line'
               }`}
             >
               {item.icon}

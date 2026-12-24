@@ -27,8 +27,8 @@ export const MonthlyBarChart = ({ incomeData, expenseData, currency }: Props) =>
       {
         label: t('monthlyBarChart.income'),
         data: incomeData,
-        backgroundColor: 'rgba(34, 197, 94, 0.75)',
-        borderColor: 'rgba(34, 197, 94, 1)',
+        backgroundColor: 'rgba(91, 217, 160, 0.75)',
+        borderColor: 'rgba(91, 217, 160, 1)',
         borderWidth: 1,
         borderRadius: 5,
         borderSkipped: false,
@@ -36,8 +36,8 @@ export const MonthlyBarChart = ({ incomeData, expenseData, currency }: Props) =>
       {
         label: t('monthlyBarChart.expenses'),
         data: expenseData,
-        backgroundColor: 'rgba(239, 68, 68, 0.75)',
-        borderColor: 'rgba(239, 68, 68, 1)',
+        backgroundColor: 'rgba(255, 148, 134, 0.75)',
+        borderColor: 'rgba(255, 148, 134, 1)',
         borderWidth: 1,
         borderRadius: 5,
         borderSkipped: false,
@@ -51,7 +51,7 @@ export const MonthlyBarChart = ({ incomeData, expenseData, currency }: Props) =>
     plugins: {
       legend: {
         labels: {
-          color: '#94a3b8',
+          color: '#B3AEC6',
           font: { size: 12 },
           boxWidth: 14,
           padding: 16,
@@ -67,20 +67,20 @@ export const MonthlyBarChart = ({ incomeData, expenseData, currency }: Props) =>
     },
     scales: {
       x: {
-        ticks: { color: '#94a3b8', font: { size: 11 } },
-        grid: { color: 'rgba(51, 65, 85, 0.4)' },
-        border: { color: 'rgba(51, 65, 85, 0.6)' },
+        ticks: { color: '#B3AEC6', font: { size: 11 } },
+        grid: { color: 'rgba(43, 39, 57, 0.4)' },
+        border: { color: 'rgba(43, 39, 57, 0.6)' },
       },
       y: {
         ticks: {
-          color: '#94a3b8',
+          color: '#B3AEC6',
           font: { size: 11 },
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           callback: (value: any) =>
             `${currency}${formatNumber(Number(value))}`,
         },
-        grid: { color: 'rgba(51, 65, 85, 0.4)' },
-        border: { color: 'rgba(51, 65, 85, 0.6)' },
+        grid: { color: 'rgba(43, 39, 57, 0.4)' },
+        border: { color: 'rgba(43, 39, 57, 0.6)' },
       },
     },
   };

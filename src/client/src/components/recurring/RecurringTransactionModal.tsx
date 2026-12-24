@@ -80,15 +80,15 @@ export const RecurringTransactionModal = ({ transaction, accounts, onClose, onSa
       <div className="absolute inset-0 bg-black/50" onClick={onClose} />
 
       {/* Modal */}
-      <div className="relative bg-slate-800 rounded-xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto border border-slate-700">
+      <div className="relative bg-surface rounded-xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto border border-line">
         {/* Header */}
-        <div className="sticky top-0 flex items-center justify-between p-6 border-b border-slate-700 bg-slate-800">
+        <div className="sticky top-0 flex items-center justify-between p-6 border-b border-line bg-surface">
           <h2 className="text-xl font-bold text-white">
             {transaction ? t('modal.editTitle') : t('modal.addTitle')}
           </h2>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-white transition-colors"
+            className="text-ink-muted hover:text-white transition-colors"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -100,7 +100,7 @@ export const RecurringTransactionModal = ({ transaction, accounts, onClose, onSa
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {/* Title */}
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">
+            <label className="block text-sm font-medium text-ink-muted mb-1">
               {t('modal.titleLabel')}
             </label>
             <input
@@ -108,16 +108,16 @@ export const RecurringTransactionModal = ({ transaction, accounts, onClose, onSa
               value={formData.title || ''}
               onChange={e => handleChange('title', e.target.value)}
               placeholder={t('modal.titlePlaceholder')}
-              className={`w-full px-3 py-2 bg-slate-700 border rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 ${
-                errors.title ? 'border-red-500 focus:ring-red-500' : 'border-slate-600 focus:ring-purple-500'
+              className={`w-full px-3 py-2 bg-surface-raised border rounded-lg text-white placeholder-ink-faint focus:outline-none focus:ring-2 ${
+                errors.title ? 'border-red-500 focus:ring-red-500' : 'border-line focus:ring-accent-bright'
               }`}
             />
-            {errors.title && <p className="text-xs text-red-400 mt-1">{errors.title}</p>}
+            {errors.title && <p className="text-xs text-expense mt-1">{errors.title}</p>}
           </div>
 
           {/* Description */}
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">
+            <label className="block text-sm font-medium text-ink-muted mb-1">
               {t('modal.descriptionLabel')}
             </label>
             <textarea
@@ -125,13 +125,13 @@ export const RecurringTransactionModal = ({ transaction, accounts, onClose, onSa
               onChange={e => handleChange('description', e.target.value)}
               placeholder={t('modal.descriptionPlaceholder')}
               rows={2}
-              className="w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500 resize-none"
+              className="w-full px-3 py-2 bg-surface-raised border border-line rounded-lg text-white placeholder-ink-faint focus:outline-none focus:ring-2 focus:ring-accent-bright resize-none"
             />
           </div>
 
           {/* Amount */}
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">
+            <label className="block text-sm font-medium text-ink-muted mb-1">
               {t('modal.amountLabel')}
             </label>
             <input
@@ -141,16 +141,16 @@ export const RecurringTransactionModal = ({ transaction, accounts, onClose, onSa
               value={formData.amount || ''}
               onChange={e => handleChange('amount', parseFloat(e.target.value))}
               placeholder="0.00"
-              className={`w-full px-3 py-2 bg-slate-700 border rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 ${
-                errors.amount ? 'border-red-500 focus:ring-red-500' : 'border-slate-600 focus:ring-purple-500'
+              className={`w-full px-3 py-2 bg-surface-raised border rounded-lg text-white placeholder-ink-faint focus:outline-none focus:ring-2 ${
+                errors.amount ? 'border-red-500 focus:ring-red-500' : 'border-line focus:ring-accent-bright'
               }`}
             />
-            {errors.amount && <p className="text-xs text-red-400 mt-1">{errors.amount}</p>}
+            {errors.amount && <p className="text-xs text-expense mt-1">{errors.amount}</p>}
           </div>
 
           {/* Account */}
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">
+            <label className="block text-sm font-medium text-ink-muted mb-1">
               {t('modal.accountLabel')}
             </label>
             <select
@@ -159,8 +159,8 @@ export const RecurringTransactionModal = ({ transaction, accounts, onClose, onSa
                 const account = accounts.find(a => a.id === e.target.value);
                 handleChange('account', account);
               }}
-              className={`w-full px-3 py-2 bg-slate-700 border rounded-lg text-white focus:outline-none focus:ring-2 cursor-pointer ${
-                errors.account ? 'border-red-500 focus:ring-red-500' : 'border-slate-600 focus:ring-purple-500'
+              className={`w-full px-3 py-2 bg-surface-raised border rounded-lg text-white focus:outline-none focus:ring-2 cursor-pointer ${
+                errors.account ? 'border-red-500 focus:ring-red-500' : 'border-line focus:ring-accent-bright'
               }`}
             >
               <option value="">{t('modal.selectAccount')}</option>
@@ -170,12 +170,12 @@ export const RecurringTransactionModal = ({ transaction, accounts, onClose, onSa
                 </option>
               ))}
             </select>
-            {errors.account && <p className="text-xs text-red-400 mt-1">{errors.account}</p>}
+            {errors.account && <p className="text-xs text-expense mt-1">{errors.account}</p>}
           </div>
 
           {/* Transaction Type */}
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">
+            <label className="block text-sm font-medium text-ink-muted mb-1">
               {t('modal.typeLabel')}
             </label>
             <select
@@ -184,8 +184,8 @@ export const RecurringTransactionModal = ({ transaction, accounts, onClose, onSa
                 const transactionType = transactionTypes.find(t => t.id === e.target.value);
                 handleChange('transactionType', transactionType);
               }}
-              className={`w-full px-3 py-2 bg-slate-700 border rounded-lg text-white focus:outline-none focus:ring-2 cursor-pointer ${
-                errors.transactionType ? 'border-red-500 focus:ring-red-500' : 'border-slate-600 focus:ring-purple-500'
+              className={`w-full px-3 py-2 bg-surface-raised border rounded-lg text-white focus:outline-none focus:ring-2 cursor-pointer ${
+                errors.transactionType ? 'border-red-500 focus:ring-red-500' : 'border-line focus:ring-accent-bright'
               }`}
             >
               <option value="">{t('modal.selectType')}</option>
@@ -195,12 +195,12 @@ export const RecurringTransactionModal = ({ transaction, accounts, onClose, onSa
                 </option>
               ))}
             </select>
-            {errors.transactionType && <p className="text-xs text-red-400 mt-1">{errors.transactionType}</p>}
+            {errors.transactionType && <p className="text-xs text-expense mt-1">{errors.transactionType}</p>}
           </div>
 
           {/* Category */}
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">
+            <label className="block text-sm font-medium text-ink-muted mb-1">
               {t('modal.categoryLabel')}
             </label>
             <select
@@ -209,8 +209,8 @@ export const RecurringTransactionModal = ({ transaction, accounts, onClose, onSa
                 const category = categories.find(c => c.id === e.target.value);
                 handleChange('category', category);
               }}
-              className={`w-full px-3 py-2 bg-slate-700 border rounded-lg text-white focus:outline-none focus:ring-2 cursor-pointer ${
-                errors.category ? 'border-red-500 focus:ring-red-500' : 'border-slate-600 focus:ring-purple-500'
+              className={`w-full px-3 py-2 bg-surface-raised border rounded-lg text-white focus:outline-none focus:ring-2 cursor-pointer ${
+                errors.category ? 'border-red-500 focus:ring-red-500' : 'border-line focus:ring-accent-bright'
               }`}
             >
               <option value="">{t('modal.selectCategory')}</option>
@@ -220,18 +220,18 @@ export const RecurringTransactionModal = ({ transaction, accounts, onClose, onSa
                 </option>
               ))}
             </select>
-            {errors.category && <p className="text-xs text-red-400 mt-1">{errors.category}</p>}
+            {errors.category && <p className="text-xs text-expense mt-1">{errors.category}</p>}
           </div>
 
           {/* Frequency */}
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">
+            <label className="block text-sm font-medium text-ink-muted mb-1">
               {t('modal.frequencyLabel')}
             </label>
             <select
               value={formData.frequency || 'Monthly'}
               onChange={e => handleChange('frequency', e.target.value)}
-              className="w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-purple-500 cursor-pointer"
+              className="w-full px-3 py-2 bg-surface-raised border border-line rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-accent-bright cursor-pointer"
             >
               {FREQUENCY_VALUES.map(value => (
                 <option key={value} value={value}>
@@ -243,34 +243,34 @@ export const RecurringTransactionModal = ({ transaction, accounts, onClose, onSa
 
           {/* Start Date */}
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">
+            <label className="block text-sm font-medium text-ink-muted mb-1">
               {t('modal.startDateLabel')}
             </label>
             <input
               type="date"
               value={formData.startDate || ''}
               onChange={e => handleChange('startDate', e.target.value)}
-              className={`w-full px-3 py-2 bg-slate-700 border rounded-lg text-white focus:outline-none focus:ring-2 ${
-                errors.startDate ? 'border-red-500 focus:ring-red-500' : 'border-slate-600 focus:ring-purple-500'
+              className={`w-full px-3 py-2 bg-surface-raised border rounded-lg text-white focus:outline-none focus:ring-2 ${
+                errors.startDate ? 'border-red-500 focus:ring-red-500' : 'border-line focus:ring-accent-bright'
               }`}
             />
-            {errors.startDate && <p className="text-xs text-red-400 mt-1">{errors.startDate}</p>}
+            {errors.startDate && <p className="text-xs text-expense mt-1">{errors.startDate}</p>}
           </div>
 
           {/* End Date */}
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">
+            <label className="block text-sm font-medium text-ink-muted mb-1">
               {t('modal.endDateLabel')}
             </label>
             <input
               type="date"
               value={formData.endDate || ''}
               onChange={e => handleChange('endDate', e.target.value)}
-              className={`w-full px-3 py-2 bg-slate-700 border rounded-lg text-white focus:outline-none focus:ring-2 ${
-                errors.endDate ? 'border-red-500 focus:ring-red-500' : 'border-slate-600 focus:ring-purple-500'
+              className={`w-full px-3 py-2 bg-surface-raised border rounded-lg text-white focus:outline-none focus:ring-2 ${
+                errors.endDate ? 'border-red-500 focus:ring-red-500' : 'border-line focus:ring-accent-bright'
               }`}
             />
-            {errors.endDate && <p className="text-xs text-red-400 mt-1">{errors.endDate}</p>}
+            {errors.endDate && <p className="text-xs text-expense mt-1">{errors.endDate}</p>}
           </div>
 
           {/* Active toggle */}
@@ -279,9 +279,9 @@ export const RecurringTransactionModal = ({ transaction, accounts, onClose, onSa
               type="checkbox"
               checked={formData.isActive || false}
               onChange={e => handleChange('isActive', e.target.checked)}
-              className="w-4 h-4 rounded border-slate-600 bg-slate-700 cursor-pointer"
+              className="w-4 h-4 rounded border-line bg-surface-raised cursor-pointer"
             />
-            <label className="text-sm font-medium text-slate-300 cursor-pointer">
+            <label className="text-sm font-medium text-ink-muted cursor-pointer">
               {t('modal.activeLabel')}
             </label>
           </div>
@@ -291,13 +291,13 @@ export const RecurringTransactionModal = ({ transaction, accounts, onClose, onSa
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg font-medium transition-colors"
+              className="flex-1 px-4 py-2 bg-surface-raised hover:bg-line text-white rounded-lg font-medium transition-colors"
             >
               {t('modal.cancel')}
             </button>
             <button
               type="submit"
-              className="flex-1 px-4 py-2 bg-purple-500 hover:bg-purple-700 text-white rounded-lg font-medium transition-colors"
+              className="flex-1 px-4 py-2 bg-accent hover:bg-accent-hover text-white rounded-lg font-medium transition-colors"
             >
               {transaction ? t('modal.update') : t('modal.create')}
             </button>

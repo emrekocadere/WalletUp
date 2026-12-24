@@ -18,15 +18,15 @@ export const TransactionStats = ({ transactions }: TransactionStatsProps) => {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
-      <div className="bg-white/5 backdrop-blur-xl p-6 rounded-2xl border border-white/10">
+      <div className="bg-surface p-6 rounded-2xl border border-line">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-gray-400 text-sm mb-1">{t('stats.totalTransactions')}</p>
+            <p className="text-ink-muted text-sm mb-1">{t('stats.totalTransactions')}</p>
             <p className="text-3xl font-bold text-white">{transactions.length}</p>
           </div>
-          <div className="w-12 h-12 bg-primary-500/20 rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 bg-accent/20 rounded-xl flex items-center justify-center">
             <svg
-              className="w-6 h-6 text-primary-400"
+              className="w-6 h-6 text-accent-soft"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -42,15 +42,15 @@ export const TransactionStats = ({ transactions }: TransactionStatsProps) => {
         </div>
       </div>
 
-      <div className="bg-white/5 backdrop-blur-xl p-6 rounded-2xl border border-white/10">
+      <div className="bg-surface p-6 rounded-2xl border border-line">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-gray-400 text-sm mb-1">{t('stats.totalIncome')}</p>
-            <p className="text-3xl font-bold text-green-400">{formatCurrency(totalIncome)}</p>
+            <p className="text-ink-muted text-sm mb-1">{t('stats.totalIncome')}</p>
+            <p className="text-3xl font-bold text-income">{formatCurrency(totalIncome)}</p>
           </div>
-          <div className="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 bg-income/20 rounded-xl flex items-center justify-center">
             <svg
-              className="w-6 h-6 text-green-400"
+              className="w-6 h-6 text-income"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -66,15 +66,15 @@ export const TransactionStats = ({ transactions }: TransactionStatsProps) => {
         </div>
       </div>
 
-      <div className="bg-white/5 backdrop-blur-xl p-6 rounded-2xl border border-white/10">
+      <div className="bg-surface p-6 rounded-2xl border border-line">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-gray-400 text-sm mb-1">{t('stats.totalExpenses')}</p>
-            <p className="text-3xl font-bold text-red-400">{formatCurrency(totalExpenses)}</p>
+            <p className="text-ink-muted text-sm mb-1">{t('stats.totalExpenses')}</p>
+            <p className="text-3xl font-bold text-expense">{formatCurrency(totalExpenses)}</p>
           </div>
-          <div className="w-12 h-12 bg-red-500/20 rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 bg-expense/20 rounded-xl flex items-center justify-center">
             <svg
-              className="w-6 h-6 text-red-400"
+              className="w-6 h-6 text-expense"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"

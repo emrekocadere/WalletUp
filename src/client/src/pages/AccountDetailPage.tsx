@@ -110,13 +110,13 @@ export const AccountDetailPage = () => {
 
   if (!account || isError) {
     return (
-      <div className="min-h-screen bg-[#0d1224]">
+      <div className="min-h-screen bg-app">
         <Header />
         <main className="lg:ml-64">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pt-16 lg:pt-12">
             <div className="text-center">
-              <p className="text-red-400 text-xl mb-4">{t('accountDetailPage.failedToLoad')}</p>
-              <Link to="/accounts" className="text-primary-400 hover:text-primary-300">
+              <p className="text-expense text-xl mb-4">{t('accountDetailPage.failedToLoad')}</p>
+              <Link to="/accounts" className="text-accent-soft hover:text-accent-soft">
                 {t('accountDetailPage.backToAccounts')}
               </Link>
             </div>
@@ -129,7 +129,7 @@ export const AccountDetailPage = () => {
   const typeLabel = account.accountType.name;
 
   return (
-    <div className="min-h-screen bg-[#0d1224]">
+    <div className="min-h-screen bg-app">
       <Header />
 
       <main className="lg:ml-64">
@@ -138,12 +138,12 @@ export const AccountDetailPage = () => {
             <div>
               <Link
                 to="/accounts"
-                className="text-primary-400 text-sm font-medium hover:text-primary-300 transition-colors"
+                className="text-accent-soft text-sm font-medium hover:text-accent-soft transition-colors"
               >
                 {t('accountDetailPage.backToAccounts')}
               </Link>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mt-1">{account.name}</h1>
-              <p className="text-sm sm:text-base text-gray-400">{t('accountDetailPage.subtitle')}</p>
+              <p className="text-sm sm:text-base text-ink-muted">{t('accountDetailPage.subtitle')}</p>
             </div>
           </div>
 
@@ -203,7 +203,7 @@ export const AccountDetailPage = () => {
 
 
 
-          <div className="bg-slate-800/50 rounded-xl border border-slate-700/50 overflow-hidden">
+          <div className="bg-surface rounded-xl border border-line overflow-hidden">
             <TransactionTable
               transactions={filteredTransactions}
               isLoading={isLoading}

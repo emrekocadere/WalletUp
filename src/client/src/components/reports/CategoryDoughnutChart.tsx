@@ -7,9 +7,9 @@ import { formatNumber } from '@/utils/formatters';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 const COLORS = [
-  'rgba(99, 102, 241, 0.85)',
-  'rgba(239, 68, 68, 0.85)',
-  'rgba(34, 197, 94, 0.85)',
+  'rgba(139, 92, 246, 0.85)',
+  'rgba(255, 148, 134, 0.85)',
+  'rgba(91, 217, 160, 0.85)',
   'rgba(245, 158, 11, 0.85)',
   'rgba(6, 182, 212, 0.85)',
   'rgba(168, 85, 247, 0.85)',
@@ -30,7 +30,7 @@ export const CategoryDoughnutChart = ({ categories, currency }: Props) => {
   if (!categories.length) {
     return (
       <div className="flex items-center justify-center h-full">
-        <p className="text-slate-500 text-sm">{t('categoryChart.noData')}</p>
+        <p className="text-ink-faint text-sm">{t('categoryChart.noData')}</p>
       </div>
     );
   }
@@ -56,7 +56,7 @@ export const CategoryDoughnutChart = ({ categories, currency }: Props) => {
       legend: {
         position: 'right' as const,
         labels: {
-          color: '#94a3b8',
+          color: '#B3AEC6',
           font: { size: 12 },
           padding: 14,
           boxWidth: 14,

@@ -67,12 +67,12 @@ export const AddAccountModal = ({ isOpen, onClose, onSubmit, onShowToast }: AddA
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-slate-900 border border-white/10 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+      <div className="bg-surface border border-line rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
         <div className="p-8">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-2xl font-bold text-white">{t('addAccountModal.title')}</h2>
-            <button onClick={onClose} className="text-gray-400 hover:text-white transition-colors">
+            <button onClick={onClose} className="text-ink-muted hover:text-white transition-colors">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -81,23 +81,23 @@ export const AddAccountModal = ({ isOpen, onClose, onSubmit, onShowToast }: AddA
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">{t('addAccountModal.accountName')}</label>
+              <label className="block text-sm font-medium text-ink-muted mb-2">{t('addAccountModal.accountName')}</label>
               <input
                 type="text"
                 value={accountName}
                 onChange={(e) => setAccountName(e.target.value)}
                 placeholder={t('addAccountModal.accountNamePlaceholder')}
                 required
-                className="w-full px-4 py-2.5 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                className="w-full px-4 py-2.5 bg-surface-raised border border-line rounded-lg text-white placeholder-ink-faint focus:outline-none focus:ring-2 focus:ring-accent-bright"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">{t('addAccountModal.accountType')}</label>
+              <label className="block text-sm font-medium text-ink-muted mb-2">{t('addAccountModal.accountType')}</label>
               <select
                 value={accountTypeId}
                 onChange={(e) => setAccountTypeId(e.target.value)}
-                className="w-full px-4 py-2.5 bg-slate-800/80 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary-500 hover:bg-slate-800 transition-colors appearance-none cursor-pointer"
+                className="w-full px-4 py-2.5 bg-surface-raised border border-line rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-accent-bright hover:bg-surface-raised transition-colors appearance-none cursor-pointer"
                 style={{
                   backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 14l-7 7m0 0l-7-7m7 7V3'%3E%3C/path%3E%3C/svg%3E")`,
                   backgroundRepeat: 'no-repeat',
@@ -108,22 +108,22 @@ export const AddAccountModal = ({ isOpen, onClose, onSubmit, onShowToast }: AddA
               >
                 {accountTypes.length > 0 ? (
                   accountTypes.map((type) => (
-                    <option key={type.id} value={type.id} className="bg-slate-800 text-white">
+                    <option key={type.id} value={type.id} className="bg-surface text-white">
                       {type.name}
                     </option>
                   ))
                 ) : (
-                  <option value="" className="bg-slate-800 text-white">{t('addAccountModal.loading')}</option>
+                  <option value="" className="bg-surface text-white">{t('addAccountModal.loading')}</option>
                 )}
               </select>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">{t('addAccountModal.currency')}</label>
+              <label className="block text-sm font-medium text-ink-muted mb-2">{t('addAccountModal.currency')}</label>
               <select
                 value={currencyId}
                 onChange={(e) => setCurrencyId(e.target.value)}
-                className="w-full px-4 py-2.5 bg-slate-800/80 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary-500 hover:bg-slate-800 transition-colors appearance-none cursor-pointer"
+                className="w-full px-4 py-2.5 bg-surface-raised border border-line rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-accent-bright hover:bg-surface-raised transition-colors appearance-none cursor-pointer"
                 style={{
                   backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 14l-7 7m0 0l-7-7m7 7V3'%3E%3C/path%3E%3C/svg%3E")`,
                   backgroundRepeat: 'no-repeat',
@@ -134,18 +134,18 @@ export const AddAccountModal = ({ isOpen, onClose, onSubmit, onShowToast }: AddA
               >
                 {currencies.length > 0 ? (
                   currencies.map((currency) => (
-                    <option key={currency.id} value={currency.id} className="bg-slate-800 text-white">
+                    <option key={currency.id} value={currency.id} className="bg-surface text-white">
                       {currency.iso4217Code || t('addAccountModal.unknown')}
                     </option>
                   ))
                 ) : (
-                  <option value="" className="bg-slate-800 text-white">{t('addAccountModal.loading')}</option>
+                  <option value="" className="bg-surface text-white">{t('addAccountModal.loading')}</option>
                 )}
               </select>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">{t('addAccountModal.initialBalance')}</label>
+              <label className="block text-sm font-medium text-ink-muted mb-2">{t('addAccountModal.initialBalance')}</label>
               <input
                 type="number"
                 value={accountBalance}
@@ -153,7 +153,7 @@ export const AddAccountModal = ({ isOpen, onClose, onSubmit, onShowToast }: AddA
                 step="0.01"
                 placeholder="0.00"
                 required
-                className="w-full px-4 py-2.5 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                className="w-full px-4 py-2.5 bg-surface-raised border border-line rounded-lg text-white placeholder-ink-faint focus:outline-none focus:ring-2 focus:ring-accent-bright"
               />
             </div>
 
@@ -161,13 +161,13 @@ export const AddAccountModal = ({ isOpen, onClose, onSubmit, onShowToast }: AddA
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl transition-all"
+                className="flex-1 px-6 py-3 bg-surface-raised hover:bg-line text-white font-semibold rounded-xl transition-all"
               >
                 {t('addAccountModal.cancel')}
               </button>
               <button
                 type="submit"
-                className="flex-1 px-6 py-3 bg-purple-500 hover:bg-purple-700 text-white font-semibold rounded-xl transition-all shadow-lg shadow-purple-500/30"
+                className="flex-1 px-6 py-3 bg-accent hover:bg-accent-hover text-white font-semibold rounded-xl transition-all shadow-lg shadow-none"
               >
                 {t('addAccountModal.submit')}
               </button>
