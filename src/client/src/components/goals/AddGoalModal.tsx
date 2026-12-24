@@ -95,14 +95,14 @@ export const AddGoalModal = ({ isOpen, onClose, onSuccess, onShowToast }: AddGoa
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-slate-900 border border-white/10 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+      <div className="bg-surface border border-line rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         <div className="p-8">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-2xl font-bold text-white">{t('addModal.title')}</h2>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-white transition-colors"
+              className="text-ink-muted hover:text-white transition-colors"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
@@ -118,21 +118,21 @@ export const AddGoalModal = ({ isOpen, onClose, onSuccess, onShowToast }: AddGoa
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">{t('addModal.nameLabel')}</label>
+                <label className="block text-sm font-medium text-ink-muted mb-2">{t('addModal.nameLabel')}</label>
                 <input
                   type="text"
                   placeholder={t('addModal.namePlaceholder')}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
-                  className="w-full px-4 py-2.5 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  className="w-full px-4 py-2.5 bg-surface-raised border border-line rounded-lg text-white placeholder-ink-faint focus:outline-none focus:ring-2 focus:ring-accent-bright"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">{t('addModal.currencyLabel')}</label>
+                <label className="block text-sm font-medium text-ink-muted mb-2">{t('addModal.currencyLabel')}</label>
                 {isLoadingCurrencies ? (
-                  <div className="w-full px-4 py-2.5 bg-white/10 border border-white/20 rounded-lg text-gray-400 flex items-center">
+                  <div className="w-full px-4 py-2.5 bg-surface-raised border border-line rounded-lg text-ink-muted flex items-center">
                     {t('addModal.loadingCurrencies')}
                   </div>
                 ) : (
@@ -140,7 +140,7 @@ export const AddGoalModal = ({ isOpen, onClose, onSuccess, onShowToast }: AddGoa
                     value={currencyId}
                     onChange={(e) => setCurrencyId(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary-500"
+                    className="w-full px-4 py-2.5 bg-surface-raised border border-line rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-accent-bright"
                   >
                     <option value="">{t('addModal.currencyPlaceholder')}</option>
                     {currencies.map((currency) => (
@@ -155,7 +155,7 @@ export const AddGoalModal = ({ isOpen, onClose, onSuccess, onShowToast }: AddGoa
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">{t('addModal.targetLabel')}</label>
+                <label className="block text-sm font-medium text-ink-muted mb-2">{t('addModal.targetLabel')}</label>
                 <input
                   type="number"
                   step="0.01"
@@ -163,19 +163,19 @@ export const AddGoalModal = ({ isOpen, onClose, onSuccess, onShowToast }: AddGoa
                   value={targetAmount}
                   onChange={(e) => setTargetAmount(e.target.value)}
                   required
-                  className="w-full px-4 py-2.5 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  className="w-full px-4 py-2.5 bg-surface-raised border border-line rounded-lg text-white placeholder-ink-faint focus:outline-none focus:ring-2 focus:ring-accent-bright"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">{t('addModal.descriptionLabel')}</label>
+              <label className="block text-sm font-medium text-ink-muted mb-2">{t('addModal.descriptionLabel')}</label>
               <textarea
                 rows={3}
                 placeholder={t('addModal.descriptionPlaceholder')}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full px-4 py-2.5 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"
+                className="w-full px-4 py-2.5 bg-surface-raised border border-line rounded-lg text-white placeholder-ink-faint focus:outline-none focus:ring-2 focus:ring-accent-bright resize-none"
               />
             </div>
 
@@ -184,14 +184,14 @@ export const AddGoalModal = ({ isOpen, onClose, onSuccess, onShowToast }: AddGoa
                 type="button"
                 onClick={onClose}
                 disabled={isSubmitting}
-                className="flex-1 px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 px-6 py-3 bg-surface-raised hover:bg-line text-white font-semibold rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {t('addModal.cancel')}
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex-1 px-6 py-3 bg-purple-500 hover:bg-purple-700 text-white font-semibold rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 px-6 py-3 bg-accent hover:bg-accent-hover text-white font-semibold rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? t('addModal.submitting') : t('addModal.submit')}
               </button>

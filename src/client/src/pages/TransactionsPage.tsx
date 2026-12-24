@@ -1,3 +1,4 @@
+import { useSearchParams } from 'react-router-dom';
 import { useState, useEffect, useCallback } from 'react';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
@@ -24,7 +25,16 @@ export const TransactionsPage = () => {
   const { t } = useTranslation('transactions');
   const { categories, transactionTypes } = useSelector((state: RootState) => state.appData);
 
+  const [searchParams, setSearchParams] = useSearchParams();
   const [showAddModal, setShowAddModal] = useState(false);
+
+  // "Add transaction" buttons elsewhere in the app link here with ?add=1
+  useEffect(() => {
+    if (searchParams.get('add') !== '1') return;
+    setShowAddModal(true);
+    setSearchParams({}, { replace: true });
+  }, [searchParams, setSearchParams]);
+
   const [showEditModal, setShowEditModal] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState<Transaction | null>(null);
   const [filterType, setFilterType] = useState<string>('all');
@@ -150,7 +160,7 @@ export const TransactionsPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#0d1224]">
+    <div className="min-h-screen bg-app">
       <Header />
 
       <main className="lg:ml-64">
@@ -158,12 +168,12 @@ export const TransactionsPage = () => {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 lg:mb-8">
             <div>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">{t('page.title')}</h1>
-              <p className="text-sm sm:text-base text-gray-400">{t('page.subtitle')}</p>
+              <p className="text-sm sm:text-base text-ink-muted">{t('page.subtitle')}</p>
             </div>
             <div className="flex items-center gap-2 sm:gap-3">
               <button
                 onClick={exportToCSV}
-                className="px-3 sm:px-6 py-2.5 sm:py-3 bg-white/5 hover:bg-white/10 text-white text-sm sm:text-base font-semibold rounded-xl transition-all border border-white/10 flex items-center gap-2"
+                className="px-3 sm:px-6 py-2.5 sm:py-3 bg-surface hover:bg-line text-white text-sm sm:text-base font-semibold rounded-xl transition-all border border-line flex items-center gap-2"
               >
                 <svg
                   className="w-4 h-4 sm:w-5 sm:h-5"
@@ -183,7 +193,7 @@ export const TransactionsPage = () => {
               </button>
               <button
                 onClick={() => setShowAddModal(true)}
-                className="px-3 sm:px-6 py-2.5 sm:py-3 bg-purple-500 hover:bg-purple-700 text-white text-sm sm:text-base font-semibold rounded-xl transition-colors flex items-center gap-2"
+                className="px-3 sm:px-6 py-2.5 sm:py-3 bg-accent hover:bg-accent-hover text-white text-sm sm:text-base font-semibold rounded-xl transition-colors flex items-center gap-2"
               >
                 <svg
                   className="w-5 h-5"
@@ -227,7 +237,7 @@ export const TransactionsPage = () => {
             <AIInsightsSection insights={insights} loading={insightsLoading} />
           </div>
 
-          <div className="bg-slate-800/50 rounded-xl border border-slate-700/50 overflow-hidden">
+          <div className="bg-surface rounded-xl border border-line overflow-hidden">
             <TransactionTable
               transactions={transactions}
               isLoading={isLoading}

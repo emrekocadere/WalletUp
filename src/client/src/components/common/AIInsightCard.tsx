@@ -15,26 +15,11 @@ export const AIInsightCard = ({
   summary,
   fullContent,
   icon = 'lightbulb',
-  variant = 'primary',
   showToggle = true
 }: AIInsightCardProps) => {
   const { t } = useTranslation();
   const [isExpanded, setIsExpanded] = useState(false);
   const content = showToggle ? (isExpanded ? fullContent : summary) : fullContent;
-
-  const variantClasses = {
-    primary: 'from-primary-500/10 to-primary-500/10 border-primary-500/30',
-    success: 'from-green-500/10 to-emerald-500/10 border-green-500/30',
-    warning: 'from-primary-500/10 to-orange-500/10 border-primary-500/30',
-    info: 'from-blue-500/10 to-cyan-500/10 border-blue-500/30',
-  };
-
-  const iconColorClasses = {
-    primary: 'text-primary-400',
-    success: 'text-green-400',
-    warning: 'text-primary-400',
-    info: 'text-blue-400',
-  };
 
   const icons = {
     lightbulb: (
@@ -61,22 +46,22 @@ export const AIInsightCard = ({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-xl border bg-gradient-to-br ${variantClasses[variant]} backdrop-blur-sm transition-all duration-300 hover:shadow-lg`}
+      className="rounded-2xl border border-line bg-surface"
     >
       <div className="relative p-4">
         {/* Header */}
         <div className="flex items-start gap-3 mb-3">
-          <div className={`flex-shrink-0 w-10 h-10 rounded-lg bg-slate-800/50 flex items-center justify-center ${iconColorClasses[variant]}`}>
+          <div className={`flex-shrink-0 w-10 h-10 rounded-lg bg-surface flex items-center justify-center text-accent-soft`}>
             {icons[icon]}
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">
               <h3 className="text-sm font-semibold text-white">{title}</h3>
-              <span className="px-2 py-0.5 text-xs font-medium bg-blue-500/20 text-blue-300 rounded-full">
+              <span className="px-2 py-0.5 text-xs font-medium bg-accent/20 text-accent-soft rounded-full">
                 {t('common.aiInsightBadge')}
               </span>
             </div>
-            <p className="text-sm text-gray-300 leading-relaxed">
+            <p className="text-sm text-ink-muted leading-relaxed">
               {content}
             </p>
           </div>
@@ -86,7 +71,7 @@ export const AIInsightCard = ({
         {showToggle && (
           <button
             onClick={() => setIsExpanded(!isExpanded)}
-            className="flex items-center gap-2 text-xs font-medium text-blue-400 hover:text-blue-300 transition-colors mt-2 group"
+            className="flex items-center gap-2 text-xs font-medium text-accent-soft hover:text-accent-soft transition-colors mt-2 group"
           >
             <span>{isExpanded ? t('common.showLess') : t('common.showMore')}</span>
             <svg

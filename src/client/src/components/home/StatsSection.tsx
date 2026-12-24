@@ -7,9 +7,9 @@ interface StatCardProps {
 
 const StatCard = ({ value, label }: StatCardProps) => {
   return (
-    <div className="bg-white/5 backdrop-blur-xl p-8 rounded-2xl border border-white/10">
-      <h4 className="text-4xl font-bold text-primary-400 mb-2">{value}</h4>
-      <p className="text-gray-400">{label}</p>
+    <div className="bg-surface p-8 rounded-2xl border border-line">
+      <h4 className="text-4xl font-bold text-accent-soft mb-2">{value}</h4>
+      <p className="text-ink-muted">{label}</p>
     </div>
   );
 };

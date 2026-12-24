@@ -43,10 +43,10 @@ export const GoogleSignInButton = ({ }: GoogleSignInButtonProps) => {
     <>
       <div className="relative mt-6">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-white/10"></div>
+          <div className="w-full border-t border-line"></div>
         </div>
         <div className="relative flex justify-center text-sm">
-          <span className="px-2 bg-white/5 text-gray-400">{t('googleSignIn.divider')}</span>
+          <span className="px-2 bg-surface text-ink-muted">{t('googleSignIn.divider')}</span>
         </div>
       </div>
 

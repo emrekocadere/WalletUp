@@ -10,7 +10,7 @@ export const ProgressIndicator = ({ currentStep, totalSteps }: ProgressIndicator
         <div
           key={i}
           className={`h-1 rounded-full transition-all duration-300 ${
-            i <= currentStep ? 'bg-purple-500 w-8' : 'bg-white/10 w-4'
+            i <= currentStep ? 'bg-accent w-8' : 'bg-surface-raised w-4'
           }`}
         />
       ))}

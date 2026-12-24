@@ -26,7 +26,7 @@ export const AIInsightsSection = ({
 
   if (error) {
     return (
-      <div className="rounded-xl border border-primary-500/30 bg-primary-500/10 p-4 text-sm text-primary-200">
+      <div className="rounded-xl border border-accent/30 bg-accent/10 p-4 text-sm text-accent-soft">
         {error}
       </div>
     );
@@ -34,7 +34,7 @@ export const AIInsightsSection = ({
 
   if (!insights || insights.length === 0) {
     return (
-      <div className="rounded-xl border border-white/10 bg-slate-800/30 p-4 text-sm text-gray-300">
+      <div className="rounded-xl border border-line bg-surface p-4 text-sm text-ink-muted">
         {emptyMessage ?? t('common.aiInsightsUnavailable')}
       </div>
     );
@@ -50,7 +50,6 @@ export const AIInsightsSection = ({
         summary={summaryInsight.summary}
         fullContent={summaryInsight.fullContent}
         icon={summaryInsight.icon}
-        variant={summaryInsight.variant}
         showToggle={false}
       />
 
@@ -58,7 +57,7 @@ export const AIInsightsSection = ({
         <button
           type="button"
           onClick={() => setShowDetails((prev) => !prev)}
-          className="flex items-center gap-2 text-xs font-medium text-blue-400 hover:text-blue-300 transition-colors"
+          className="flex items-center gap-2 text-xs font-medium text-accent-soft hover:text-ink transition-colors"
         >
           <span>{showDetails ? t('common.hideDetails') : t('common.showMore')}</span>
           <svg
@@ -80,7 +79,6 @@ export const AIInsightsSection = ({
             summary={insight.summary}
             fullContent={insight.fullContent}
             icon={insight.icon}
-            variant={insight.variant}
             showToggle={false}
           />
         ))}

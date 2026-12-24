@@ -4,9 +4,18 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        sans: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
+        app: '#0E0C15',
+        side: '#121019',
+        surface: { DEFAULT: '#17151F', raised: '#201D2B' },
+        line: '#2B2739',
+        ink: { DEFAULT: '#F4F2FA', muted: '#B3AEC6', faint: '#938EAA' },
+        accent: { DEFAULT: '#7C3AED', hover: '#6D28D9', bright: '#8B5CF6', soft: '#BBA6FF' },
+        income: '#5BD9A0',
+        expense: '#FF9486',
         primary: {
           50: '#f0f9ff',
           100: '#e0f2fe',

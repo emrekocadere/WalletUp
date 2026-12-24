@@ -23,7 +23,7 @@ public class GetDashboardQueryHandler(
             .Include(x => x.Account)
             .Include(x => x.Category)
             .Include(x => x.TransactionType)
-            .Where(x => x.Account!.UserId == userId && x.TransactionType!.Name == "expense" && x.Date.Year == year && x.Date.Month == request.Month)
+            .Where(x => x.Account!.UserId == userId && x.TransactionType!.Name == "expense" && x.Category!.Name != Domain.Entities.Category.TransferName && x.Date.Year == year && x.Date.Month == request.Month)
             .ToListAsync(cancellationToken);
 
         var transactionQuantity = await dbContext.Transactions
@@ -35,7 +35,7 @@ public class GetDashboardQueryHandler(
             .AsNoTracking()
             .Include(x => x.Account)
             .Include(x => x.TransactionType)
-            .Where(x => x.Account!.UserId == userId && x.TransactionType!.Name == "income" && x.Date.Year == year && x.Date.Month == request.Month)
+            .Where(x => x.Account!.UserId == userId && x.TransactionType!.Name == "income" && x.Category!.Name != Domain.Entities.Category.TransferName && x.Date.Year == year && x.Date.Month == request.Month)
             .SumAsync(x => x.Amount, cancellationToken);
 
         var expenseAmount = expenses.Sum(e => e.Amount);

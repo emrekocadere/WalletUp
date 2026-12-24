@@ -98,7 +98,7 @@ export const RegisterForm = ({ onSubmit, isLoading = false, error }: RegisterFor
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="name" className="block text-sm font-semibold text-gray-200">
+          <label htmlFor="name" className="block text-sm font-semibold text-ink">
             {t('registerForm.name')}
           </label>
           <input
@@ -108,13 +108,13 @@ export const RegisterForm = ({ onSubmit, isLoading = false, error }: RegisterFor
             value={formData.name}
             onChange={handleChange}
             disabled={isLoading}
-            className="mt-1 block w-full rounded-xl border-2 border-white/20 bg-white/5 backdrop-blur-sm px-4 py-3 text-white placeholder-gray-400 focus:border-purple-400/50 focus:outline-none focus:ring-4 focus:ring-purple-500/10 disabled:bg-white/5 disabled:cursor-not-allowed transition-all duration-200 hover:border-white/30"
+            className="mt-1 block w-full rounded-xl border-2 border-line bg-surface-raised px-4 py-3 text-white placeholder-ink-faint focus:border-accent/50 focus:outline-none focus:ring-4 focus:ring-accent-bright/10 disabled:bg-surface disabled:cursor-not-allowed transition-all duration-200 hover:border-accent-soft/40"
             placeholder={t('registerForm.namePlaceholder')}
           />
         </div>
 
         <div>
-          <label htmlFor="surname" className="block text-sm font-semibold text-gray-200">
+          <label htmlFor="surname" className="block text-sm font-semibold text-ink">
             {t('registerForm.surname')} <span className="text-red-500">*</span>
           </label>
           <input
@@ -125,15 +125,15 @@ export const RegisterForm = ({ onSubmit, isLoading = false, error }: RegisterFor
             value={formData.surname}
             onChange={handleChange}
             disabled={isLoading}
-            className="mt-1 block w-full rounded-xl border-2 border-white/20 bg-white/5 backdrop-blur-sm px-4 py-3 text-white placeholder-gray-400 focus:border-purple-400/50 focus:outline-none focus:ring-4 focus:ring-purple-500/10 disabled:bg-white/5 disabled:cursor-not-allowed transition-all duration-200 hover:border-white/30"
+            className="mt-1 block w-full rounded-xl border-2 border-line bg-surface-raised px-4 py-3 text-white placeholder-ink-faint focus:border-accent/50 focus:outline-none focus:ring-4 focus:ring-accent-bright/10 disabled:bg-surface disabled:cursor-not-allowed transition-all duration-200 hover:border-accent-soft/40"
             placeholder={t('registerForm.surnamePlaceholder')}
           />
-          {errors.name && <p className="mt-1 text-sm text-red-400">{errors.name}</p>}
+          {errors.name && <p className="mt-1 text-sm text-expense">{errors.name}</p>}
         </div>
       </div>
 
       <div>
-        <label htmlFor="email" className="block text-sm font-semibold text-gray-200">
+        <label htmlFor="email" className="block text-sm font-semibold text-ink">
           {t('registerForm.email')} <span className="text-red-500">*</span>
         </label>
         <input
@@ -144,14 +144,14 @@ export const RegisterForm = ({ onSubmit, isLoading = false, error }: RegisterFor
           value={formData.email}
           onChange={handleChange}
           disabled={isLoading}
-          className="mt-1 block w-full rounded-xl border-2 border-white/20 bg-white/5 backdrop-blur-sm px-4 py-3 text-white placeholder-gray-400 focus:border-purple-400/50 focus:outline-none focus:ring-4 focus:ring-purple-500/10 disabled:bg-white/5 disabled:cursor-not-allowed transition-all duration-200 hover:border-white/30"
+          className="mt-1 block w-full rounded-xl border-2 border-line bg-surface-raised px-4 py-3 text-white placeholder-ink-faint focus:border-accent/50 focus:outline-none focus:ring-4 focus:ring-accent-bright/10 disabled:bg-surface disabled:cursor-not-allowed transition-all duration-200 hover:border-accent-soft/40"
           placeholder={t('registerForm.emailPlaceholder')}
         />
-        {errors.email && <p className="mt-1 text-sm text-red-400">{errors.email}</p>}
+        {errors.email && <p className="mt-1 text-sm text-expense">{errors.email}</p>}
       </div>
 
       <div>
-        <label htmlFor="password" className="block text-sm font-semibold text-gray-200">
+        <label htmlFor="password" className="block text-sm font-semibold text-ink">
           {t('registerForm.password')} <span className="text-red-500">*</span>
         </label>
         <div className="relative mt-1">
@@ -163,7 +163,7 @@ export const RegisterForm = ({ onSubmit, isLoading = false, error }: RegisterFor
             value={formData.password}
             onChange={handleChange}
             disabled={isLoading}
-            className="block w-full rounded-xl border-2 border-white/20 bg-white/5 backdrop-blur-sm px-4 py-3 pr-11 text-white placeholder-gray-400 focus:border-purple-400/50 focus:outline-none focus:ring-4 focus:ring-purple-500/10 disabled:bg-white/5 disabled:cursor-not-allowed transition-all duration-200 hover:border-white/30"
+            className="block w-full rounded-xl border-2 border-line bg-surface-raised px-4 py-3 pr-11 text-white placeholder-ink-faint focus:border-accent/50 focus:outline-none focus:ring-4 focus:ring-accent-bright/10 disabled:bg-surface disabled:cursor-not-allowed transition-all duration-200 hover:border-accent-soft/40"
             placeholder={t('registerForm.passwordPlaceholder')}
           />
           <button
@@ -171,17 +171,17 @@ export const RegisterForm = ({ onSubmit, isLoading = false, error }: RegisterFor
             onClick={() => setShowPassword((prev) => !prev)}
             disabled={isLoading}
             tabIndex={-1}
-            className="absolute inset-y-0 right-0 flex items-center px-3 text-gray-400 hover:text-gray-200 disabled:cursor-not-allowed"
+            className="absolute inset-y-0 right-0 flex items-center px-3 text-ink-muted hover:text-ink disabled:cursor-not-allowed"
             aria-label={showPassword ? t('registerForm.hidePassword') : t('registerForm.showPassword')}
           >
             <PasswordEyeIcon visible={showPassword} />
           </button>
         </div>
-        {errors.password && <p className="mt-1 text-sm text-red-400">{errors.password}</p>}
+        {errors.password && <p className="mt-1 text-sm text-expense">{errors.password}</p>}
       </div>
 
       <div>
-        <label htmlFor="confirmPassword" className="block text-sm font-semibold text-gray-200">
+        <label htmlFor="confirmPassword" className="block text-sm font-semibold text-ink">
           {t('registerForm.confirmPassword')} <span className="text-red-500">*</span>
         </label>
         <div className="relative mt-1">
@@ -193,7 +193,7 @@ export const RegisterForm = ({ onSubmit, isLoading = false, error }: RegisterFor
             value={confirmPassword}
             onChange={handleConfirmPasswordChange}
             disabled={isLoading}
-            className="block w-full rounded-xl border-2 border-white/20 bg-white/5 backdrop-blur-sm px-4 py-3 pr-11 text-white placeholder-gray-400 focus:border-purple-400/50 focus:outline-none focus:ring-4 focus:ring-purple-500/10 disabled:bg-white/5 disabled:cursor-not-allowed transition-all duration-200 hover:border-white/30"
+            className="block w-full rounded-xl border-2 border-line bg-surface-raised px-4 py-3 pr-11 text-white placeholder-ink-faint focus:border-accent/50 focus:outline-none focus:ring-4 focus:ring-accent-bright/10 disabled:bg-surface disabled:cursor-not-allowed transition-all duration-200 hover:border-accent-soft/40"
             placeholder={t('registerForm.confirmPasswordPlaceholder')}
           />
           <button
@@ -201,19 +201,19 @@ export const RegisterForm = ({ onSubmit, isLoading = false, error }: RegisterFor
             onClick={() => setShowConfirmPassword((prev) => !prev)}
             disabled={isLoading}
             tabIndex={-1}
-            className="absolute inset-y-0 right-0 flex items-center px-3 text-gray-400 hover:text-gray-200 disabled:cursor-not-allowed"
+            className="absolute inset-y-0 right-0 flex items-center px-3 text-ink-muted hover:text-ink disabled:cursor-not-allowed"
             aria-label={showConfirmPassword ? t('registerForm.hidePassword') : t('registerForm.showPassword')}
           >
             <PasswordEyeIcon visible={showConfirmPassword} />
           </button>
         </div>
-        {errors.confirmPassword && <p className="mt-1 text-sm text-red-400">{errors.confirmPassword}</p>}
+        {errors.confirmPassword && <p className="mt-1 text-sm text-expense">{errors.confirmPassword}</p>}
       </div>
 
       <button
         type="submit"
         disabled={isLoading}
-        className="w-full py-4 px-4 bg-purple-500 hover:bg-purple-700 text-white font-bold rounded-xl disabled:bg-gray-500 disabled:cursor-not-allowed transition-colors duration-200"
+        className="w-full py-4 px-4 bg-accent hover:bg-accent-hover text-white font-bold rounded-xl disabled:bg-surface-raised disabled:text-ink-faint disabled:cursor-not-allowed transition-colors duration-200"
       >
         {isLoading ? t('registerForm.submitting') : t('registerForm.submit')}
       </button>

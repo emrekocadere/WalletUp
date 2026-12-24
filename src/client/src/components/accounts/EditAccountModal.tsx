@@ -12,7 +12,7 @@ const selectStyles = {
   paddingRight: '2.5rem'
 } as React.CSSProperties;
 
-const selectClass = "w-full px-4 py-2.5 bg-slate-800/80 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary-500 hover:bg-slate-800 transition-colors appearance-none cursor-pointer";
+const selectClass = "w-full px-4 py-2.5 bg-surface-raised border border-line rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-accent-bright hover:bg-surface-raised transition-colors appearance-none cursor-pointer";
 
 interface EditAccountModalProps {
   isOpen: boolean;
@@ -61,12 +61,12 @@ export const EditAccountModal = ({ isOpen, onClose, account, onSubmit, onShowToa
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-slate-900 border border-white/10 rounded-2xl max-w-lg w-full">
+    <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+      <div className="bg-surface border border-line rounded-2xl max-w-lg w-full">
         <div className="p-6">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-2xl font-bold text-white">{t('editAccountModal.title')}</h2>
-            <button onClick={onClose} className="text-gray-400 hover:text-white transition-colors">
+            <button onClick={onClose} className="text-ink-muted hover:text-white transition-colors">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -75,22 +75,22 @@ export const EditAccountModal = ({ isOpen, onClose, account, onSubmit, onShowToa
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">{t('editAccountModal.accountName')}</label>
+              <label className="block text-sm font-medium text-ink-muted mb-2">{t('editAccountModal.accountName')}</label>
               <input
                 type="text"
                 value={accountName}
                 onChange={(e) => setAccountName(e.target.value)}
                 placeholder={t('editAccountModal.accountNamePlaceholder')}
                 required
-                className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                className="w-full px-4 py-2 bg-surface-raised border border-line rounded-lg text-white placeholder-ink-faint focus:outline-none focus:ring-2 focus:ring-accent-bright"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">{t('editAccountModal.accountType')}</label>
+              <label className="block text-sm font-medium text-ink-muted mb-2">{t('editAccountModal.accountType')}</label>
               <select value={accountTypeId} onChange={(e) => setAccountTypeId(e.target.value)} className={selectClass} style={selectStyles}>
                 {accountTypes.map((type) => (
-                  <option key={type.id} value={type.id} className="bg-slate-800 text-white">
+                  <option key={type.id} value={type.id} className="bg-surface text-white">
                     {type.name}
                   </option>
                 ))}
@@ -98,10 +98,10 @@ export const EditAccountModal = ({ isOpen, onClose, account, onSubmit, onShowToa
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">{t('editAccountModal.currency')}</label>
+              <label className="block text-sm font-medium text-ink-muted mb-2">{t('editAccountModal.currency')}</label>
               <select value={currencyId} onChange={(e) => setCurrencyId(e.target.value)} className={selectClass} style={selectStyles}>
                 {currencies.map((currency) => (
-                  <option key={currency.id} value={currency.id} className="bg-slate-800 text-white">
+                  <option key={currency.id} value={currency.id} className="bg-surface text-white">
                     {currency.iso4217Code || t('editAccountModal.unknown')}
                   </option>
                 ))}
@@ -109,10 +109,10 @@ export const EditAccountModal = ({ isOpen, onClose, account, onSubmit, onShowToa
             </div>
 
             <div className="flex gap-3 pt-2">
-              <button type="button" onClick={onClose} className="flex-1 px-4 py-2.5 bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg font-medium text-white transition-all">
+              <button type="button" onClick={onClose} className="flex-1 px-4 py-2.5 bg-surface-raised hover:bg-line border border-line rounded-lg font-medium text-white transition-all">
                 {t('editAccountModal.cancel')}
               </button>
-              <button type="submit" className="flex-1 px-4 py-2.5 bg-purple-500 hover:bg-purple-700 rounded-lg font-semibold text-white transition-all shadow-lg shadow-purple-500/30">
+              <button type="submit" className="flex-1 px-4 py-2.5 bg-accent hover:bg-accent-hover rounded-lg font-semibold text-white transition-all shadow-lg shadow-none">
                 {t('editAccountModal.save')}
               </button>
             </div>

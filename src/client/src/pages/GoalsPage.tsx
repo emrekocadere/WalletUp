@@ -116,7 +116,7 @@ export const GoalsPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#0d1224]">
+    <div className="min-h-screen bg-app">
       <Header />
 
       <main className="lg:ml-64">
@@ -124,11 +124,11 @@ export const GoalsPage = () => {
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-6 lg:mb-8">
             <div>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">{t('goalsPage.title')}</h1>
-              <p className="text-sm sm:text-base text-gray-400 mt-1">{t('goalsPage.subtitle')}</p>
+              <p className="text-sm sm:text-base text-ink-muted mt-1">{t('goalsPage.subtitle')}</p>
             </div>
             <button
               onClick={() => setShowAddModal(true)}
-              className="px-4 sm:px-6 py-2.5 sm:py-3 bg-purple-500 hover:bg-purple-700 text-white text-sm sm:text-base font-semibold rounded-xl transition-colors"
+              className="px-4 sm:px-6 py-2.5 sm:py-3 bg-accent hover:bg-accent-hover text-white text-sm sm:text-base font-semibold rounded-xl transition-colors"
             >
               {t('goalsPage.addNewGoal')}
             </button>
@@ -143,7 +143,7 @@ export const GoalsPage = () => {
 
           {isLoading ? (
             <div className="text-center py-12">
-              <p className="text-gray-400">{t('goalsPage.loading')}</p>
+              <p className="text-ink-muted">{t('goalsPage.loading')}</p>
             </div>
           ) : goals.length === 0 ? (
             <EmptyGoalsState onCreateGoal={() => setShowAddModal(true)} />

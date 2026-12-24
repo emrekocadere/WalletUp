@@ -22,8 +22,8 @@ export const Hero = () => {
 
       {/* Subtle ambient glow */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ zIndex: 2 }}>
-        <div className="absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full bg-purple-700/10 blur-[140px]" />
-        <div className="absolute top-1/3 -right-60 w-[500px] h-[500px] rounded-full bg-indigo-600/10 blur-[120px]" />
+        <div className="absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full bg-accent/10 blur-[140px]" />
+        <div className="absolute top-1/3 -right-60 w-[500px] h-[500px] rounded-full bg-accent/10 blur-[120px]" />
         {/* Grid pattern */}
         <div
           className="absolute inset-0 opacity-[0.03]"
@@ -47,21 +47,21 @@ export const Hero = () => {
               </span>
               <br />
               <span
-                className="text-purple-400 block sm:inline mt-4 sm:mt-6 text-4xl sm:text-5xl lg:text-6xl tracking-wide animate-neon-flicker"
+                className="text-accent-soft block sm:inline mt-4 sm:mt-6 text-4xl sm:text-5xl lg:text-6xl tracking-wide animate-neon-flicker"
                 style={{ fontFamily: '"Rubik Mono One", sans-serif' }}
               >
                 {t('hero.titleLine2')}
               </span>
             </h1>
 
-            <p className="text-lg sm:text-xl text-gray-100 leading-relaxed font-medium">
+            <p className="text-lg sm:text-xl text-ink leading-relaxed font-medium">
               {t('hero.subtitle')}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-2 justify-center">
               <Link
                 to="/register"
-                className="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-purple-400/20 hover:bg-purple-400/30 backdrop-blur-md border border-purple-300/40 text-white font-bold rounded-2xl transition-colors duration-200 shadow-lg shadow-purple-500/10"
+                className="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent/20 hover:bg-accent/30 border border-accent/40 text-white font-bold rounded-2xl transition-colors duration-200 shadow-lg shadow-none"
               >
                 {t('hero.startFree')}
                 <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -70,7 +70,7 @@ export const Hero = () => {
               </Link>
               <Link
                 to="/login"
-                className="inline-flex items-center justify-center px-8 py-4 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-2xl border border-white/15 transition-all"
+                className="inline-flex items-center justify-center px-8 py-4 bg-surface-raised hover:bg-line text-white font-semibold rounded-2xl border border-line transition-all"
               >
                 {t('hero.signIn')}
               </Link>

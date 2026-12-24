@@ -53,8 +53,8 @@ export const LoginForm = ({ onSubmit, isLoading = false }: LoginFormProps) => {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div>
-        <label htmlFor="email" className="block text-sm font-semibold text-gray-200">
-          {t('loginForm.email')} <span className="text-red-400">*</span>
+        <label htmlFor="email" className="block text-sm font-semibold text-ink">
+          {t('loginForm.email')} <span className="text-expense">*</span>
         </label>
         <input
           id="email"
@@ -64,20 +64,20 @@ export const LoginForm = ({ onSubmit, isLoading = false }: LoginFormProps) => {
           value={formData.email}
           onChange={handleChange}
           disabled={isLoading}
-          className={`mt-1 block w-full rounded-xl border-2 bg-white/5 backdrop-blur-sm px-4 py-3 text-white placeholder-gray-400 focus:border-purple-400/50 focus:outline-none focus:ring-4 focus:ring-purple-500/10 disabled:bg-white/5 disabled:cursor-not-allowed transition-all duration-200 hover:border-white/30 ${
-            errors.email ? 'border-red-500/50 hover:border-red-500/70' : 'border-white/20'
+          className={`mt-1 block w-full rounded-xl border-2 bg-surface-raised px-4 py-3 text-white placeholder-ink-faint focus:border-accent/50 focus:outline-none focus:ring-4 focus:ring-accent-bright/10 disabled:bg-surface disabled:cursor-not-allowed transition-all duration-200 hover:border-accent-soft/40 ${
+            errors.email ? 'border-red-500/50 hover:border-red-500/70' : 'border-line'
           }`}
           placeholder={t('loginForm.emailPlaceholder')}
         />
-        {errors.email && <p className="mt-1 text-sm text-red-400">{errors.email}</p>}
+        {errors.email && <p className="mt-1 text-sm text-expense">{errors.email}</p>}
       </div>
 
       <div>
         <div className="flex items-center justify-between">
-          <label htmlFor="password" className="block text-sm font-semibold text-gray-200">
-            {t('loginForm.password')} <span className="text-red-400">*</span>
+          <label htmlFor="password" className="block text-sm font-semibold text-ink">
+            {t('loginForm.password')} <span className="text-expense">*</span>
           </label>
-          <Link to="/forgot-password" className="text-xs font-semibold text-purple-400 hover:text-purple-300 transition-colors">
+          <Link to="/forgot-password" className="text-xs font-semibold text-accent-soft hover:text-accent-soft transition-colors">
             {t('loginForm.forgotPassword')}
           </Link>
         </div>
@@ -89,18 +89,18 @@ export const LoginForm = ({ onSubmit, isLoading = false }: LoginFormProps) => {
           value={formData.password}
           onChange={handleChange}
           disabled={isLoading}
-          className={`mt-1 block w-full rounded-xl border-2 bg-white/5 backdrop-blur-sm px-4 py-3 text-white placeholder-gray-400 focus:border-purple-400/50 focus:outline-none focus:ring-4 focus:ring-purple-500/10 disabled:bg-white/5 disabled:cursor-not-allowed transition-all duration-200 hover:border-white/30 ${
-            errors.password ? 'border-red-500/50 hover:border-red-500/70' : 'border-white/20'
+          className={`mt-1 block w-full rounded-xl border-2 bg-surface-raised px-4 py-3 text-white placeholder-ink-faint focus:border-accent/50 focus:outline-none focus:ring-4 focus:ring-accent-bright/10 disabled:bg-surface disabled:cursor-not-allowed transition-all duration-200 hover:border-accent-soft/40 ${
+            errors.password ? 'border-red-500/50 hover:border-red-500/70' : 'border-line'
           }`}
           placeholder={t('loginForm.passwordPlaceholder')}
         />
-        {errors.password && <p className="mt-1 text-sm text-red-400">{errors.password}</p>}
+        {errors.password && <p className="mt-1 text-sm text-expense">{errors.password}</p>}
       </div>
 
       <button
         type="submit"
         disabled={isLoading}
-        className="w-full py-4 px-4 bg-purple-500 hover:bg-purple-700 text-white font-bold rounded-xl disabled:bg-gray-500 disabled:cursor-not-allowed transition-colors duration-200"
+        className="w-full py-4 px-4 bg-accent hover:bg-accent-hover text-white font-bold rounded-xl disabled:bg-surface-raised disabled:text-ink-faint disabled:cursor-not-allowed transition-colors duration-200"
       >
         {isLoading ? t('loginForm.submitting') : t('loginForm.submit')}
       </button>

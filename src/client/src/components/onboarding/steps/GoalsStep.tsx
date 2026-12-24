@@ -25,7 +25,7 @@ export const GoalsStep = ({ selectedGoals, onGoalToggle }: GoalsStepProps) => {
     <div className="flex-1">
       <div className="mb-6 text-center">
         <h2 className="text-2xl font-bold text-white mb-2">{t('goalsStep.title')}</h2>
-        <p className="text-gray-400">{t('goalsStep.subtitle')}</p>
+        <p className="text-ink-muted">{t('goalsStep.subtitle')}</p>
       </div>
 
       <div className="grid grid-cols-3 gap-3">
@@ -35,13 +35,13 @@ export const GoalsStep = ({ selectedGoals, onGoalToggle }: GoalsStepProps) => {
             onClick={() => onGoalToggle(goal.id)}
             className={`p-4 rounded-xl border transition-all ${
               selectedGoals.includes(goal.id)
-                ? 'border-purple-400/50 bg-purple-500/10'
-                : 'border-white/10 bg-white/5 hover:border-white/20'
+                ? 'border-accent/50 bg-accent/10'
+                : 'border-line bg-surface hover:border-accent-soft/40'
             }`}
           >
             {selectedGoals.includes(goal.id) && (
               <div className="flex justify-end mb-1">
-                <div className="w-4 h-4 bg-purple-500 rounded-lg flex items-center justify-center">
+                <div className="w-4 h-4 bg-accent rounded-lg flex items-center justify-center">
                   <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                   </svg>
@@ -55,7 +55,7 @@ export const GoalsStep = ({ selectedGoals, onGoalToggle }: GoalsStepProps) => {
       </div>
 
       <div className="mt-6 text-center">
-        <p className="text-sm text-gray-400">
+        <p className="text-sm text-ink-muted">
           {t('goalsStep.selectedCount', { count: selectedGoals.length })}
         </p>
       </div>

@@ -16,7 +16,7 @@ export const Toast = ({ message, type = 'success', duration = 3000, onClose }: T
   const typeStyles = {
     success: 'bg-emerald-500/90 text-white',
     error: 'bg-red-500/90 text-white',
-    info: 'bg-blue-500/90 text-white',
+    info: 'bg-accent text-white',
   };
 
   const icons = {
@@ -39,7 +39,7 @@ export const Toast = ({ message, type = 'success', duration = 3000, onClose }: T
 
   return (
     <div className="fixed top-4 right-4 z-50 animate-in slide-in-from-right duration-300">
-      <div className={`${typeStyles[type]} px-6 py-3 rounded-lg shadow-lg flex items-center gap-3 backdrop-blur-sm border border-white/10`}>
+      <div className={`${typeStyles[type]} px-6 py-3 rounded-lg shadow-lg flex items-center gap-3 border border-line`}>
         {icons[type]}
         <span className="font-medium">{message}</span>
       </div>

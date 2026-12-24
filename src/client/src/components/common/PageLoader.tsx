@@ -4,10 +4,10 @@ interface PageLoaderProps {
 
 export const PageLoader = ({ message }: PageLoaderProps) => {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20">
       <div className="flex flex-col items-center gap-6">
         <div className="relative w-32 h-32 flex items-center justify-center">
-          <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-primary-500 border-r-primary-400 animate-spin" />
+          <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-accent border-r-accent-bright animate-spin" />
           <img
             src="/logo.svg"
             alt="WalletUp"

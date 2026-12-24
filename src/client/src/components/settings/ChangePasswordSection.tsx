@@ -66,14 +66,14 @@ export const ChangePasswordSection = ({ onToast }: ChangePasswordSectionProps) =
   };
 
   return (
-    <div className="bg-slate-800/50 backdrop-blur-xl rounded-2xl border border-slate-700 overflow-hidden">
+    <div className="bg-surface rounded-2xl border border-line overflow-hidden">
       <button
         onClick={() => setIsExpanded(!isExpanded)}
         className="w-full px-6 py-4 flex items-center justify-between "
       >
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-primary-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
-            <svg className="w-6 h-6 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="w-12 h-12 bg-accent/20 rounded-lg flex items-center justify-center flex-shrink-0">
+            <svg className="w-6 h-6 text-accent-soft" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -84,11 +84,11 @@ export const ChangePasswordSection = ({ onToast }: ChangePasswordSectionProps) =
           </div>
           <div className="text-left">
             <h3 className="text-lg font-semibold text-white">{t('settings.changePassword.title')}</h3>
-            <p className="text-sm text-gray-400">{t('settings.changePassword.subtitle')}</p>
+            <p className="text-sm text-ink-muted">{t('settings.changePassword.subtitle')}</p>
           </div>
         </div>
         <svg
-          className={`w-6 h-6 text-gray-400 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
+          className={`w-6 h-6 text-ink-muted transition-transform ${isExpanded ? 'rotate-180' : ''}`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -98,10 +98,10 @@ export const ChangePasswordSection = ({ onToast }: ChangePasswordSectionProps) =
       </button>
 
       {isExpanded && (
-        <div className="border-t border-slate-700 px-6 py-6 space-y-4">
+        <div className="border-t border-line px-6 py-6 space-y-4">
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">{t('settings.changePassword.current')}</label>
+            <label className="block text-sm font-medium text-ink-muted mb-2">{t('settings.changePassword.current')}</label>
             <input
               type="password"
               value={formData.currentPassword}
@@ -112,16 +112,16 @@ export const ChangePasswordSection = ({ onToast }: ChangePasswordSectionProps) =
                 }
               }}
               placeholder={t('settings.changePassword.currentPlaceholder')}
-              className="w-full px-4 py-2.5 bg-slate-700/50 border border-slate-600 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
+              className="w-full px-4 py-2.5 bg-surface-raised border border-line rounded-lg text-white placeholder-ink-faint focus:outline-none focus:ring-2 focus:ring-accent-bright focus:border-transparent transition-all"
             />
             {errors.currentPassword && (
-              <p className="text-sm text-red-400 mt-1">{errors.currentPassword}</p>
+              <p className="text-sm text-expense mt-1">{errors.currentPassword}</p>
             )}
           </div>
 
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">{t('settings.changePassword.new')}</label>
+            <label className="block text-sm font-medium text-ink-muted mb-2">{t('settings.changePassword.new')}</label>
             <input
               type="password"
               value={formData.newPassword}
@@ -132,16 +132,16 @@ export const ChangePasswordSection = ({ onToast }: ChangePasswordSectionProps) =
                 }
               }}
               placeholder={t('settings.changePassword.newPlaceholder')}
-              className="w-full px-4 py-2.5 bg-slate-700/50 border border-slate-600 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
+              className="w-full px-4 py-2.5 bg-surface-raised border border-line rounded-lg text-white placeholder-ink-faint focus:outline-none focus:ring-2 focus:ring-accent-bright focus:border-transparent transition-all"
             />
             {errors.newPassword && (
-              <p className="text-sm text-red-400 mt-1">{errors.newPassword}</p>
+              <p className="text-sm text-expense mt-1">{errors.newPassword}</p>
             )}
           </div>
 
       
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">{t('settings.changePassword.confirm')}</label>
+            <label className="block text-sm font-medium text-ink-muted mb-2">{t('settings.changePassword.confirm')}</label>
             <input
               type="password"
               value={formData.confirmPassword}
@@ -152,10 +152,10 @@ export const ChangePasswordSection = ({ onToast }: ChangePasswordSectionProps) =
                 }
               }}
               placeholder={t('settings.changePassword.confirmPlaceholder')}
-              className="w-full px-4 py-2.5 bg-slate-700/50 border border-slate-600 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
+              className="w-full px-4 py-2.5 bg-surface-raised border border-line rounded-lg text-white placeholder-ink-faint focus:outline-none focus:ring-2 focus:ring-accent-bright focus:border-transparent transition-all"
             />
             {errors.confirmPassword && (
-              <p className="text-sm text-red-400 mt-1">{errors.confirmPassword}</p>
+              <p className="text-sm text-expense mt-1">{errors.confirmPassword}</p>
             )}
           </div>
 
@@ -166,7 +166,7 @@ export const ChangePasswordSection = ({ onToast }: ChangePasswordSectionProps) =
                 setFormData({ currentPassword: '', newPassword: '', confirmPassword: '' });
                 setErrors({});
               }}
-              className="flex-1 px-4 py-2.5 bg-slate-700/50 hover:bg-slate-700 text-white font-medium rounded-lg transition-colors"
+              className="flex-1 px-4 py-2.5 bg-surface-raised hover:bg-line text-white font-medium rounded-lg transition-colors"
               disabled={isLoading}
             >
               {t('settings.changePassword.cancel')}
@@ -174,7 +174,7 @@ export const ChangePasswordSection = ({ onToast }: ChangePasswordSectionProps) =
             <button
               onClick={handleChangePassword}
               disabled={isLoading || !formData.currentPassword || !formData.newPassword || !formData.confirmPassword}
-              className="flex-1 px-4 py-2.5 bg-purple-500 hover:bg-purple-700 text-white font-medium rounded-lg transition-all shadow-lg shadow-purple-500/30 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 px-4 py-2.5 bg-accent hover:bg-accent-hover text-white font-medium rounded-lg transition-all shadow-lg shadow-none disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isLoading ? t('settings.changePassword.submitting') : t('settings.changePassword.submit')}
             </button>

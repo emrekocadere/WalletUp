@@ -4,6 +4,8 @@ export interface Account {
   accountType: AccountTypeInfo;
   balance: number;
   currency: Currency;
+  /** Multiplier into the preferred currency; only the account list sends it. */
+  rateToPreferred?: number | null;
   createdAt: string;
 }
 

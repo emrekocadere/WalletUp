@@ -87,14 +87,18 @@ public class GetAnnualReportQueryHandler(
     {
         var monthTransactions = transactions.Where(t => t.Date.Month == month).ToList();
 
+        var cashFlowTransactions = monthTransactions
+            .Where(t => t.Category!.Name != Domain.Entities.Category.TransferName)
+            .ToList();
+
         double ConvertToPreferredCurrency(TransactionEntity transaction) =>
             transaction.Amount * conversionFactors[transaction.Account!.Currency!.ISO4217Code];
 
-        var income = monthTransactions
+        var income = cashFlowTransactions
             .Where(t => t.TransactionType!.Name == "income")
             .Sum(ConvertToPreferredCurrency);
 
-        var expenseTransactions = monthTransactions
+        var expenseTransactions = cashFlowTransactions
             .Where(t => t.TransactionType!.Name == "expense")
             .ToList();
 

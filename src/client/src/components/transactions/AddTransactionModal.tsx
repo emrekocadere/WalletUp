@@ -105,12 +105,12 @@ export const AddTransactionModal = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-slate-900 border border-white/10 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+      <div className="bg-surface border border-line rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         <div className="p-8">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-2xl font-bold text-white">{t('addModal.title')}</h2>
-            <button onClick={onClose} className="text-gray-400 hover:text-white transition-colors">
+            <button onClick={onClose} className="text-ink-muted hover:text-white transition-colors">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
@@ -125,12 +125,12 @@ export const AddTransactionModal = ({
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">{t('addModal.type')}</label>
+                <label className="block text-sm font-medium text-ink-muted mb-2">{t('addModal.type')}</label>
                 <select
                   value={transactionTypeId}
                   onChange={(e) => setTransactionTypeId(e.target.value)}
                   required
-                  className="w-full px-4 py-2.5 bg-slate-800/80 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary-500 hover:bg-slate-800 transition-colors appearance-none cursor-pointer"
+                  className="w-full px-4 py-2.5 bg-surface-raised border border-line rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-accent-bright hover:bg-surface-raised transition-colors appearance-none cursor-pointer"
                   style={{
                     backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 14l-7 7m0 0l-7-7m7 7V3'%3E%3C/path%3E%3C/svg%3E")`,
                     backgroundRepeat: 'no-repeat',
@@ -140,7 +140,7 @@ export const AddTransactionModal = ({
                   }}
                 >
                   {transactionTypes.map((type: { id: string; name: string }) => (
-                    <option key={type.id} value={type.id} className="bg-slate-800 text-white">
+                    <option key={type.id} value={type.id} className="bg-surface text-white">
                       {type.name}
                     </option>
                   ))}
@@ -148,7 +148,7 @@ export const AddTransactionModal = ({
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">{t('addModal.amount')}</label>
+                <label className="block text-sm font-medium text-ink-muted mb-2">{t('addModal.amount')}</label>
                 <input
                   type="number"
                   step="0.01"
@@ -156,24 +156,24 @@ export const AddTransactionModal = ({
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                   required
-                  className="w-full px-4 py-2.5 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  className="w-full px-4 py-2.5 bg-surface-raised border border-line rounded-lg text-white placeholder-ink-faint focus:outline-none focus:ring-2 focus:ring-accent-bright"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">{t('addModal.titleLabel')}</label>
+              <label className="block text-sm font-medium text-ink-muted mb-2">{t('addModal.titleLabel')}</label>
               <input
                 type="text"
                 placeholder={t('addModal.titlePlaceholder')}
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full px-4 py-2.5 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                className="w-full px-4 py-2.5 bg-surface-raised border border-line rounded-lg text-white placeholder-ink-faint focus:outline-none focus:ring-2 focus:ring-accent-bright"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-ink-muted mb-2">
                 {t('addModal.description')}
               </label>
               <textarea
@@ -181,19 +181,19 @@ export const AddTransactionModal = ({
                 placeholder={t('addModal.descriptionPlaceholder')}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full px-4 py-2.5 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"
+                className="w-full px-4 py-2.5 bg-surface-raised border border-line rounded-lg text-white placeholder-ink-faint focus:outline-none focus:ring-2 focus:ring-accent-bright resize-none"
               />
             </div>
 
             <div className={`grid grid-cols-1 ${defaultAccountId ? 'md:grid-cols-1' : 'md:grid-cols-2'} gap-6`}>
               {!defaultAccountId && (
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">{t('addModal.account')}</label>
+                  <label className="block text-sm font-medium text-ink-muted mb-2">{t('addModal.account')}</label>
                   <select
                     value={accountId}
                     onChange={(e) => setAccountId(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 bg-slate-800/80 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary-500 hover:bg-slate-800 transition-colors appearance-none cursor-pointer"
+                    className="w-full px-4 py-2.5 bg-surface-raised border border-line rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-accent-bright hover:bg-surface-raised transition-colors appearance-none cursor-pointer"
                     style={{
                       backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 14l-7 7m0 0l-7-7m7 7V3'%3E%3C/path%3E%3C/svg%3E")`,
                       backgroundRepeat: 'no-repeat',
@@ -202,9 +202,9 @@ export const AddTransactionModal = ({
                       paddingRight: '2.5rem'
                     }}
                   >
-                    <option value="" className="bg-slate-800 text-white">{t('addModal.selectAccount')}</option>
+                    <option value="" className="bg-surface text-white">{t('addModal.selectAccount')}</option>
                     {accounts.map((account) => (
-                      <option key={account.id} value={account.id} className="bg-slate-800 text-white">
+                      <option key={account.id} value={account.id} className="bg-surface text-white">
                         {account.name}
                       </option>
                     ))}
@@ -213,12 +213,12 @@ export const AddTransactionModal = ({
               )}
 
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">{t('addModal.category')}</label>
+                <label className="block text-sm font-medium text-ink-muted mb-2">{t('addModal.category')}</label>
                 <select
                   value={categoryId}
                   onChange={(e) => setCategoryId(e.target.value)}
                   required
-                  className="w-full px-4 py-2.5 bg-slate-800/80 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary-500 hover:bg-slate-800 transition-colors appearance-none cursor-pointer"
+                  className="w-full px-4 py-2.5 bg-surface-raised border border-line rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-accent-bright hover:bg-surface-raised transition-colors appearance-none cursor-pointer"
                   style={{
                     backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 14l-7 7m0 0l-7-7m7 7V3'%3E%3C/path%3E%3C/svg%3E")`,
                     backgroundRepeat: 'no-repeat',
@@ -227,9 +227,9 @@ export const AddTransactionModal = ({
                     paddingRight: '2.5rem'
                   }}
                 >
-                  <option value="" className="bg-slate-800 text-white">{t('addModal.selectCategory')}</option>
+                  <option value="" className="bg-surface text-white">{t('addModal.selectCategory')}</option>
                   {categories.map((category) => (
-                    <option key={category.id} value={category.id} className="bg-slate-800 text-white">
+                    <option key={category.id} value={category.id} className="bg-surface text-white">
                       {category.name}
                     </option>
                   ))}
@@ -238,13 +238,13 @@ export const AddTransactionModal = ({
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">{t('addModal.date')}</label>
+              <label className="block text-sm font-medium text-ink-muted mb-2">{t('addModal.date')}</label>
               <input
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
                 required
-                className="w-full px-4 py-2.5 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary-500"
+                className="w-full px-4 py-2.5 bg-surface-raised border border-line rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-accent-bright"
               />
             </div>
 
@@ -253,14 +253,14 @@ export const AddTransactionModal = ({
                 type="button"
                 onClick={onClose}
                 disabled={isSubmitting}
-                className="flex-1 px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 px-6 py-3 bg-surface-raised hover:bg-line text-white font-semibold rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {t('addModal.cancel')}
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex-1 px-6 py-3 bg-purple-500 hover:bg-purple-700 text-white font-semibold rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 px-6 py-3 bg-accent hover:bg-accent-hover text-white font-semibold rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? t('addModal.submitting') : t('addModal.submit')}
               </button>

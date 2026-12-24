@@ -29,10 +29,10 @@ export const NetSavingsLineChart = ({ netData, currency }: Props) => {
         label: t('netSavingsChart.label'),
         data: netData,
         fill: true,
-        backgroundColor: 'rgba(99, 102, 241, 0.12)',
-        borderColor: 'rgba(99, 102, 241, 0.9)',
-        pointBackgroundColor: netData.map(v => (v >= 0 ? '#6366f1' : '#ef4444')),
-        pointBorderColor: '#1e293b',
+        backgroundColor: 'rgba(139, 92, 246, 0.12)',
+        borderColor: 'rgba(139, 92, 246, 0.9)',
+        pointBackgroundColor: netData.map(v => (v >= 0 ? '#8B5CF6' : '#FF9486')),
+        pointBorderColor: '#17151F',
         pointBorderWidth: 2,
         pointRadius: 5,
         pointHoverRadius: 7,
@@ -47,7 +47,7 @@ export const NetSavingsLineChart = ({ netData, currency }: Props) => {
     plugins: {
       legend: {
         labels: {
-          color: '#94a3b8',
+          color: '#B3AEC6',
           font: { size: 12 },
           boxWidth: 14,
           padding: 16,
@@ -66,13 +66,13 @@ export const NetSavingsLineChart = ({ netData, currency }: Props) => {
     },
     scales: {
       x: {
-        ticks: { color: '#94a3b8', font: { size: 11 } },
-        grid: { color: 'rgba(51, 65, 85, 0.4)' },
-        border: { color: 'rgba(51, 65, 85, 0.6)' },
+        ticks: { color: '#B3AEC6', font: { size: 11 } },
+        grid: { color: 'rgba(43, 39, 57, 0.4)' },
+        border: { color: 'rgba(43, 39, 57, 0.6)' },
       },
       y: {
         ticks: {
-          color: '#94a3b8',
+          color: '#B3AEC6',
           font: { size: 11 },
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           callback: (value: any) => {
@@ -81,8 +81,8 @@ export const NetSavingsLineChart = ({ netData, currency }: Props) => {
             return `${sign}${currency}${formatNumber(num)}`;
           },
         },
-        grid: { color: 'rgba(51, 65, 85, 0.4)' },
-        border: { color: 'rgba(51, 65, 85, 0.6)' },
+        grid: { color: 'rgba(43, 39, 57, 0.4)' },
+        border: { color: 'rgba(43, 39, 57, 0.6)' },
       },
     },
   };
