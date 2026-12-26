@@ -163,6 +163,7 @@
     "retry": "Prøv igen",
     "shareOfSpending": "{{value}} af alt forbrug",
     "netTransfers": "Nettooverførsler",
-    "netTransfersHint": "Mellem dine egne konti"
+    "netTransfersHint": "Mellem dine egne konti",
+    "shared": "Delt"
   }
 }

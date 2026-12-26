@@ -1,3 +1,4 @@
+using WalletUp.Application.Common;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using WalletUp.Application.Abstractions;
@@ -34,13 +35,14 @@ public class GetAnnualReportQueryHandler(
         var yearStart = new DateTime(request.Year, 1, 1, 0, 0, 0, DateTimeKind.Utc);
         var yearEnd = yearStart.AddYears(1).AddTicks(-1);
 
+        var visible = dbContext.Accounts.VisibleTo(userId).Ids();
         var transactions = await dbContext.Transactions
             .AsNoTracking()
             .Include(x => x.Account)
                 .ThenInclude(a => a!.Currency)
             .Include(x => x.TransactionType)
             .Include(x => x.Category)
-            .Where(x => x.Account!.UserId == userId && x.Date >= yearStart && x.Date <= yearEnd)
+            .Where(x => visible.Contains(x.AccountId) && x.Date >= yearStart && x.Date <= yearEnd)
             .ToListAsync(cancellationToken);
         var conversionFactors = await BuildConversionFactorsAsync(transactions, preferredCurrency);
 

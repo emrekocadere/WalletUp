@@ -96,6 +96,7 @@ apiClient.interceptors.response.use(
       return Promise.reject({
         message: error.response.data.errors?.description || error.response.data?.message || 'An error occurred',
         errors: error.response.data?.errors,
+        errorId: (error.response.data as { error?: { id?: string } } | undefined)?.error?.id,
         statusCode: error.response.status,
       } as ApiError);
     } else if (error.request) {

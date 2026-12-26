@@ -87,33 +87,35 @@ export const RecurringTransactionCard = ({
           </div>
 
           {/* Action buttons */}
-          <div className="flex gap-2">
-            <button
-              onClick={onToggleActive}
-              className={`px-3 py-1.5 rounded text-xs font-medium transition-colors ${
-                transaction.isActive
-                  ? 'bg-expense/20 text-expense hover:bg-red-500/30'
-                  : 'bg-income/20 text-income hover:bg-green-500/30'
-              }`}
-              title={transaction.isActive ? t('card.deactivate') : t('card.activate')}
-            >
-              {transaction.isActive ? t('card.deactivate') : t('card.activate')}
-            </button>
-            <button
-              onClick={onEdit}
-              className="px-3 py-1.5 rounded text-xs font-medium bg-surface-raised hover:bg-line text-ink-muted transition-colors"
-              title={t('card.edit')}
-            >
-              {t('card.edit')}
-            </button>
-            <button
-              onClick={onDelete}
-              className="px-3 py-1.5 rounded text-xs font-medium bg-expense/20 hover:bg-red-500/30 text-expense transition-colors"
-              title={t('card.delete')}
-            >
-              {t('card.delete')}
-            </button>
-          </div>
+          {transaction.canModify !== false && (
+            <div className="flex gap-2">
+              <button
+                onClick={onToggleActive}
+                className={`px-3 py-1.5 rounded text-xs font-medium transition-colors ${
+                  transaction.isActive
+                    ? 'bg-expense/20 text-expense hover:bg-red-500/30'
+                    : 'bg-income/20 text-income hover:bg-green-500/30'
+                }`}
+                title={transaction.isActive ? t('card.deactivate') : t('card.activate')}
+              >
+                {transaction.isActive ? t('card.deactivate') : t('card.activate')}
+              </button>
+              <button
+                onClick={onEdit}
+                className="px-3 py-1.5 rounded text-xs font-medium bg-surface-raised hover:bg-line text-ink-muted transition-colors"
+                title={t('card.edit')}
+              >
+                {t('card.edit')}
+              </button>
+              <button
+                onClick={onDelete}
+                className="px-3 py-1.5 rounded text-xs font-medium bg-expense/20 hover:bg-red-500/30 text-expense transition-colors"
+                title={t('card.delete')}
+              >
+                {t('card.delete')}
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>

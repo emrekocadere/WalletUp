@@ -4,7 +4,9 @@ using Microsoft.EntityFrameworkCore;
 using WalletUp.Application.Abstractions;
 using WalletUp.Domain.Common;
 using MediatR;
+using WalletUp.Application.Common;
 using WalletUp.Application.Common.Services;
+using WalletUp.Application.Identity;
 using WalletUp.Application.Transaction.Dtos;
 
 namespace WalletUp.Application.Transaction.Queries.GetTransactions;
@@ -12,16 +14,19 @@ namespace WalletUp.Application.Transaction.Queries.GetTransactions;
 public class GetTransactionsQueryHandler(
     IMapper mapper,
     IApplicationDbContext dbContext,
-    IUserContext userContext
+    IUserContext userContext,
+    IIdentityService identityService
 )
 : IRequestHandler<GetTransactionsQuery, ResultT<PagedResult<TransactionDto>>>
 {
     public async Task<ResultT<PagedResult<TransactionDto>>> Handle(GetTransactionsQuery request, CancellationToken cancellationToken)
     {
+        var userId = userContext.UserId;
+        var visible = dbContext.Accounts.VisibleTo(userId).Ids();
         var query = dbContext.Transactions
             .AsNoTracking()
             .Include(x => x.Account)
-            .Where(x => x.Account!.UserId == userContext.UserId)
+            .Where(x => visible.Contains(x.AccountId))
             .Include(x => x.TransactionType)
             .Include(x => x.Category)
             .AsQueryable();
@@ -63,6 +68,17 @@ public class GetTransactionsQueryHandler(
             .ToListAsync(cancellationToken);
 
         var transactionDtos = mapper.Map<List<TransactionDto>>(transactions);
+
+        var editable = (await dbContext.Accounts.EditableBy(userId).Ids().ToListAsync(cancellationToken)).ToHashSet();
+        var creators = await identityService.GetUsers(
+            transactions.Where(x => x.CreatedByUserId != null && x.CreatedByUserId != userId).Select(x => x.CreatedByUserId!.Value));
+        foreach (var (entity, dto) in transactions.Zip(transactionDtos))
+        {
+            dto.CanModify = entity.Account!.UserId == userId
+                || (entity.CreatedByUserId == userId && editable.Contains(entity.AccountId));
+            // Only set for rows somebody else added.
+            dto.CreatedByName = entity.CreatedByUserId is { } creator && creators.TryGetValue(creator, out var user) ? user.FullName : null;
+        }
 
         return new PagedResult<TransactionDto>
         {

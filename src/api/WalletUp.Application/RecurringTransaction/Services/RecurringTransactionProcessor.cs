@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using WalletUp.Application.Abstractions;
+using WalletUp.Application.Common;
 using RecurringTransactionEntity = WalletUp.Domain.Entities.RecurringTransaction;
 using TransactionEntity = WalletUp.Domain.Entities.Transaction;
 
@@ -58,6 +59,15 @@ public class RecurringTransactionProcessor(
     {
         var createdCount = 0;
 
+        // Stop a rule whose author may no longer write to the account (removed, demoted or deleted).
+        if (recurring.CreatedByUserId is { } author
+            && !await dbContext.Accounts.EditableBy(author).AnyAsync(x => x.Id == recurring.AccountId))
+        {
+            recurring.IsActive = false;
+            await dbContext.SaveChangesAsync();
+            return 0;
+        }
+
         while (recurring.IsActive && recurring.NextOccurrence <= now)
         {
             var transaction = new TransactionEntity
@@ -69,6 +79,7 @@ public class RecurringTransactionProcessor(
                 Title = recurring.Title,
                 Description = recurring.Description,
                 Date = recurring.NextOccurrence,
+                CreatedByUserId = recurring.CreatedByUserId,
             };
 
             dbContext.Transactions.Add(transaction);

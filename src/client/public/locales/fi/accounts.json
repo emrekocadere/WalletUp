@@ -78,5 +78,33 @@
     "quickOverview": "Pikakatsaus",
     "latestActivity": "Viimeisin toiminta",
     "totalTransactions": "Yhteensä {{count}} tapahtumaa"
+  },
+  "sharing": {
+    "shared": "Jaettu",
+    "sharedBy": "{{name}} jakoi",
+    "share": "Jaa",
+    "title": "Jaa {{account}}",
+    "hint": "Kutsu joku, jolla on WalletUp-tili. Näkyy hyväksynnän jälkeen.",
+    "email": "Sähköposti",
+    "role": "Oikeus",
+    "roleViewer": "Katselija",
+    "roleEditor": "Muokkaaja",
+    "roleViewerHint": "Voi vain katsella.",
+    "roleEditorHint": "Voi lisätä tapahtumia ja muokata omiaan.",
+    "invite": "Kutsu",
+    "invitations": "Kutsut",
+    "invitedYou": "{{name}} kutsui sinut tilille {{account}}",
+    "accept": "Hyväksy",
+    "decline": "Hylkää",
+    "pending": "Odottaa vastausta",
+    "remove": "Poista",
+    "noMembers": "Kenelläkään muulla ei ole pääsyä",
+    "leave": "Poistu tililtä",
+    "leaveConfirm": "Poistutaanko tililtä {{account}}? Paluuseen tarvitaan uusi kutsu.",
+    "close": "Sulje",
+    "failed": "Jokin meni vikaan. Yritä uudelleen.",
+    "errorUserNotFound": "Sähköpostilla ei löydy käyttäjää",
+    "errorAlreadyMember": "Henkilöllä on jo pääsy tai kutsu",
+    "errorCannotInviteOwner": "Tili on jo sinun"
   }
 }

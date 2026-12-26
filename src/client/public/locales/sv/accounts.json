@@ -78,5 +78,33 @@
     "quickOverview": "Snabb översikt",
     "latestActivity": "Senaste aktivitet",
     "totalTransactions": "Totalt {{count}} transaktioner"
+  },
+  "sharing": {
+    "shared": "Delat",
+    "sharedBy": "Delat av {{name}}",
+    "share": "Dela",
+    "title": "Dela {{account}}",
+    "hint": "Bjud in någon med ett WalletUp-konto. Syns efter godkännande.",
+    "email": "E-post",
+    "role": "Behörighet",
+    "roleViewer": "Läsare",
+    "roleEditor": "Redigerare",
+    "roleViewerHint": "Kan bara titta.",
+    "roleEditorHint": "Kan lägga till transaktioner och ändra sina egna.",
+    "invite": "Bjud in",
+    "invitations": "Inbjudningar",
+    "invitedYou": "{{name}} bjöd in dig till {{account}}",
+    "accept": "Acceptera",
+    "decline": "Avböj",
+    "pending": "Väntar på svar",
+    "remove": "Ta bort",
+    "noMembers": "Ingen annan har åtkomst",
+    "leave": "Lämna kontot",
+    "leaveConfirm": "Lämna {{account}}? Du behöver en ny inbjudan för att komma tillbaka.",
+    "close": "Stäng",
+    "failed": "Något gick fel. Försök igen.",
+    "errorUserNotFound": "Ingen användare med den e-posten",
+    "errorAlreadyMember": "Personen har redan åtkomst eller en inbjudan",
+    "errorCannotInviteOwner": "Kontot är redan ditt"
   }
 }

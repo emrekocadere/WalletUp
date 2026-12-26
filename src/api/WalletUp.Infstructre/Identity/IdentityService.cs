@@ -210,6 +210,23 @@ public class IdentityService(
 
     }
 
+    public async Task<UserSummary?> FindUserByEmail(string email)
+    {
+        var user = await userManager.FindByEmailAsync(email.Trim());
+        return user is null ? null : new UserSummary(user.Id, user.Name, user.Surname, user.Email!);
+    }
+
+    public async Task<IReadOnlyDictionary<Guid, UserSummary>> GetUsers(IEnumerable<Guid> userIds)
+    {
+        var ids = userIds.Distinct().ToList();
+        if (ids.Count == 0)
+            return new Dictionary<Guid, UserSummary>();
+
+        return await userManager.Users
+            .Where(u => ids.Contains(u.Id))
+            .ToDictionaryAsync(u => u.Id, u => new UserSummary(u.Id, u.Name, u.Surname, u.Email!));
+    }
+
     public Task<Result> Logout()
     {
         dbContext.UserTokens.Where(x => x.UserId == userContext.UserId).ExecuteDelete();

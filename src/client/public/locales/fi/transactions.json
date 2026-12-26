@@ -41,7 +41,8 @@
     "emptyFiltered": "Kokeile muuttaa suodattimia",
     "emptyUnfiltered": "Aloita lisäämällä ensimmäinen tapahtumasi",
     "deleteSuccess": "Tapahtuma poistettu",
-    "deleteFailed": "Tapahtuman poistaminen epäonnistui"
+    "deleteFailed": "Tapahtuman poistaminen epäonnistui",
+    "addedBy": "Lisännyt {{name}}"
   },
   "stats": {
     "totalTransactions": "Tapahtumia yhteensä",

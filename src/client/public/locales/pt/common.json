@@ -169,6 +169,7 @@
     "retry": "Tentar novamente",
     "shareOfSpending": "{{value}} de todos os gastos",
     "netTransfers": "Transferências líquidas",
-    "netTransfersHint": "Entre as suas contas"
+    "netTransfersHint": "Entre as suas contas",
+    "shared": "Compartilhada"
   }
 }

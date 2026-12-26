@@ -41,7 +41,8 @@
     "emptyFiltered": "Prøv å justere filtrene dine",
     "emptyUnfiltered": "Kom i gang ved å legge til din første transaksjon",
     "deleteSuccess": "Transaksjonen ble slettet",
-    "deleteFailed": "Kunne ikke slette transaksjonen"
+    "deleteFailed": "Kunne ikke slette transaksjonen",
+    "addedBy": "Lagt til av {{name}}"
   },
   "stats": {
     "totalTransactions": "Totalt antall transaksjoner",

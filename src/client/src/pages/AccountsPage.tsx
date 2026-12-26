@@ -7,6 +7,7 @@ import { PageLoader } from '@/components/common/PageLoader';
 import { accountsApi } from '@/api/endpoints/accounts.api';
 import { AccountsHeroStats } from '@/components/accounts/AccountsHeroStats';
 import { AccountListSection } from '@/components/accounts/AccountListSection';
+import { InvitationsBanner } from '@/components/accounts/InvitationsBanner';
 import { AddAccountModal } from '@/components/accounts/AddAccountModal';
 import { AIInsightsSection } from '@/components/common/AIInsightsSection';
 import { useAIInsights } from '@/hooks/useAIInsights';
@@ -68,6 +69,14 @@ export const AccountsPage = () => {
               {t('accountsPage.addAccount')}
             </button>
           </div>
+
+          <InvitationsBanner
+            onAccepted={async () => {
+              const updated = await accountsApi.getAll();
+              setAccounts(updated.accounts);
+              setTotalBalance(updated.totalBalanceBasedOnPreferredCurrency);
+            }}
+          />
 
           <AccountsHeroStats
             totalBalance={totalBalance}

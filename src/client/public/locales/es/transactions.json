@@ -41,7 +41,8 @@
     "emptyFiltered": "Intenta ajustar tus filtros",
     "emptyUnfiltered": "Empieza añadiendo tu primera transacción",
     "deleteSuccess": "Transacción eliminada correctamente",
-    "deleteFailed": "Error al eliminar la transacción"
+    "deleteFailed": "Error al eliminar la transacción",
+    "addedBy": "Añadido por {{name}}"
   },
   "stats": {
     "totalTransactions": "Total de transacciones",

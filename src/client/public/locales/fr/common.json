@@ -169,6 +169,7 @@
     "retry": "Réessayer",
     "shareOfSpending": "{{value}} de toutes les dépenses",
     "netTransfers": "Virements nets",
-    "netTransfersHint": "Entre vos propres comptes"
+    "netTransfersHint": "Entre vos propres comptes",
+    "shared": "Partagé"
   }
 }

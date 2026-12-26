@@ -16,6 +16,7 @@ import { AIInsightsSection } from '@/components/common/AIInsightsSection';
 import { useAIInsights } from '@/hooks/useAIInsights';
 import { transactionsApi } from '@/api/endpoints/transactions.api';
 import { accountsApi } from '@/api/endpoints/accounts.api';
+import { canWriteTo } from '@/utils/accountAccess';
 import { exportTransactionsToCSV } from '@/utils/exportToCSV';
 import type { Transaction, Account } from '@/types/model.types';
 
@@ -275,7 +276,7 @@ export const TransactionsPage = () => {
       <AddTransactionModal
         isOpen={showAddModal}
         onClose={() => setShowAddModal(false)}
-        accounts={accounts}
+        accounts={accounts.filter(canWriteTo)}
         categories={categories}
         onSuccess={async () => {
           try {

@@ -13,7 +13,10 @@ public class AccountProfile:Profile
         CreateMap<WalletUp.Domain.Entities.Account,AccountDto>()
             .ForMember(dest => dest.AccountType, opt => opt.MapFrom(src => src.AccountType))
             .ForMember(dest => dest.Currency, opt => opt.MapFrom(src => src.Currency))
-            .ForMember(dest => dest.Balance, opt => opt.Ignore());
+            .ForMember(dest => dest.Balance, opt => opt.Ignore())
+            .ForMember(dest => dest.Role, opt => opt.Ignore())
+            .ForMember(dest => dest.IsShared, opt => opt.Ignore())
+            .ForMember(dest => dest.OwnerName, opt => opt.Ignore());
         
         
         CreateMap<AccountType,AccountTypeDto>();

@@ -163,6 +163,7 @@
     "retry": "Reyna aftur",
     "shareOfSpending": "{{value}} af öllum útgjöldum",
     "netTransfers": "Nettómillifærslur",
-    "netTransfersHint": "Milli eigin reikninga"
+    "netTransfersHint": "Milli eigin reikninga",
+    "shared": "Sameiginlegur"
   }
 }

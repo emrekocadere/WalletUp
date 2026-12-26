@@ -96,5 +96,33 @@
     "selectBothAccounts": "Selecteer beide rekeningen",
     "sameAccount": "Bron- en doelrekening moeten verschillend zijn",
     "invalidAmount": "Voer een geldig bedrag in"
+  },
+  "sharing": {
+    "shared": "Gedeeld",
+    "sharedBy": "Gedeeld door {{name}}",
+    "share": "Delen",
+    "title": "{{account}} delen",
+    "hint": "Nodig iemand met een WalletUp-account uit. Zichtbaar na accepteren.",
+    "email": "E-mail",
+    "role": "Toegang",
+    "roleViewer": "Kijker",
+    "roleEditor": "Bewerker",
+    "roleViewerHint": "Kan alleen bekijken.",
+    "roleEditorHint": "Kan transacties toevoegen en eigen transacties wijzigen.",
+    "invite": "Uitnodigen",
+    "invitations": "Uitnodigingen",
+    "invitedYou": "{{name}} heeft je uitgenodigd voor {{account}}",
+    "accept": "Accepteren",
+    "decline": "Weigeren",
+    "pending": "Uitnodiging open",
+    "remove": "Verwijderen",
+    "noMembers": "Niemand anders heeft toegang",
+    "leave": "Rekening verlaten",
+    "leaveConfirm": "{{account}} verlaten? Je hebt een nieuwe uitnodiging nodig om terug te komen.",
+    "close": "Sluiten",
+    "failed": "Er ging iets mis. Probeer opnieuw.",
+    "errorUserNotFound": "Geen gebruiker met dit e-mailadres",
+    "errorAlreadyMember": "Deze persoon heeft al toegang of een uitnodiging",
+    "errorCannotInviteOwner": "Deze rekening is al van jou"
   }
 }

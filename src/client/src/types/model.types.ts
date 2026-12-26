@@ -6,6 +6,11 @@ export interface Account {
   currency: Currency;
   /** Multiplier into the preferred currency; only the account list sends it. */
   rateToPreferred?: number | null;
+  /** What the signed-in user may do; absent from older APIs, which only returned own accounts. */
+  role?: 'Owner' | 'Editor' | 'Viewer' | null;
+  isShared?: boolean;
+  /** Set only on accounts owned by somebody else. */
+  ownerName?: string | null;
   createdAt: string;
 }
 
@@ -38,6 +43,8 @@ export interface Category {
 
 export interface Transaction {
   id?: string;
+  canModify?: boolean;
+  createdByName?: string | null;
   amount: number;
   title?: string;
   description?: string;
@@ -118,6 +125,7 @@ export type RecurrenceFrequency = 'Weekly' | 'BiWeekly' | 'Monthly' | 'Quarterly
 
 export interface RecurringTransaction {
   id?: string;
+  canModify?: boolean;
   title: string;
   description?: string;
   amount: number;

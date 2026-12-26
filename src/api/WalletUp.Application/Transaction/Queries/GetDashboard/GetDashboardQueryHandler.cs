@@ -3,6 +3,7 @@ using WalletUp.Domain.Common;
 using MediatR;
 using WalletUp.Application.Abstractions;
 using WalletUp.Application.Common.Services;
+using WalletUp.Application.Common;
 using WalletUp.Application.Transaction.Dtos;
 
 namespace WalletUp.Application.Transaction.Queries.GetDashboard;
@@ -17,25 +18,26 @@ public class GetDashboardQueryHandler(
     {
         var userId = userContext.UserId;
         var year = request.Year ?? DateTime.UtcNow.Year;
+        var visible = dbContext.Accounts.VisibleTo(userId).Ids();
 
         var expenses = await dbContext.Transactions
             .AsNoTracking()
             .Include(x => x.Account)
             .Include(x => x.Category)
             .Include(x => x.TransactionType)
-            .Where(x => x.Account!.UserId == userId && x.TransactionType!.Name == "expense" && x.Category!.Name != Domain.Entities.Category.TransferName && x.Date.Year == year && x.Date.Month == request.Month)
+            .Where(x => visible.Contains(x.AccountId) && x.TransactionType!.Name == "expense" && x.Category!.Name != Domain.Entities.Category.TransferName && x.Date.Year == year && x.Date.Month == request.Month)
             .ToListAsync(cancellationToken);
 
         var transactionQuantity = await dbContext.Transactions
             .AsNoTracking()
             .Include(x => x.Account)
-            .CountAsync(x => x.Account!.UserId == userId && x.Date.Year == year && x.Date.Month == request.Month, cancellationToken);
+            .CountAsync(x => visible.Contains(x.AccountId) && x.Date.Year == year && x.Date.Month == request.Month, cancellationToken);
 
         var ıncomeAmount = await dbContext.Transactions
             .AsNoTracking()
             .Include(x => x.Account)
             .Include(x => x.TransactionType)
-            .Where(x => x.Account!.UserId == userId && x.TransactionType!.Name == "income" && x.Category!.Name != Domain.Entities.Category.TransferName && x.Date.Year == year && x.Date.Month == request.Month)
+            .Where(x => visible.Contains(x.AccountId) && x.TransactionType!.Name == "income" && x.Category!.Name != Domain.Entities.Category.TransferName && x.Date.Year == year && x.Date.Month == request.Month)
             .SumAsync(x => x.Amount, cancellationToken);
 
         var expenseAmount = expenses.Sum(e => e.Amount);
@@ -46,7 +48,7 @@ public class GetDashboardQueryHandler(
 
         double currentTotalBalance = 0;
         var accounts = await dbContext.Accounts
-            .Where(x => x.UserId == userId)
+            .VisibleTo(userId)
             .Include(x => x.AccountType)
             .Include(x => x.Currency)
             .ToListAsync(cancellationToken);
@@ -55,7 +57,7 @@ public class GetDashboardQueryHandler(
             .AsNoTracking()
             .Include(x => x.Account)
             .Include(x => x.TransactionType)
-            .Where(x => x.Account!.UserId == userId)
+            .Where(x => visible.Contains(x.AccountId))
             .GroupBy(x => x.AccountId)
             .Select(g => new
             {

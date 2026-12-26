@@ -163,6 +163,7 @@
     "retry": "Försök igen",
     "shareOfSpending": "{{value}} av alla utgifter",
     "netTransfers": "Nettoöverföringar",
-    "netTransfersHint": "Mellan dina egna konton"
+    "netTransfersHint": "Mellan dina egna konton",
+    "shared": "Delat"
   }
 }

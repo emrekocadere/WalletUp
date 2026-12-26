@@ -11,6 +11,7 @@ import { AIInsightsSection } from '@/components/common/AIInsightsSection';
 import { RecentTransactionsPanel } from '@/components/dashboard/RecentTransactionsPanel';
 import { SpendingByCategoryPanel } from '@/components/dashboard/SpendingByCategoryPanel';
 import { AccountTable } from '@/components/dashboard/AccountTable';
+import { InvitationsBanner } from '@/components/accounts/InvitationsBanner';
 import { CategoryMatrix } from '@/components/dashboard/CategoryMatrix';
 import { SpendingCalendar } from '@/components/dashboard/SpendingCalendar';
 import { BalanceHistoryChart, Donut, ForecastChart, PaceChart, Sparkline, Waterfall, type WaterfallStep } from '@/components/dashboard/charts';
@@ -143,6 +144,8 @@ export const DashboardPage = () => {
               {t('nav.addTransaction')}
             </Link>
           </div>
+
+          <InvitationsBanner onAccepted={() => setAttempt((n) => n + 1)} />
 
           {failed || !data || !loaded ? (
             <div role="alert" className="rounded-2xl border border-line bg-surface p-8 text-center">

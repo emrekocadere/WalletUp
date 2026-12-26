@@ -78,5 +78,33 @@
     "quickOverview": "Hurtigt overblik",
     "latestActivity": "Seneste aktivitet",
     "totalTransactions": "I alt {{count}} transaktioner"
+  },
+  "sharing": {
+    "shared": "Delt",
+    "sharedBy": "Delt af {{name}}",
+    "share": "Del",
+    "title": "Del {{account}}",
+    "hint": "Inviter en med en WalletUp-konto. Vises efter accept.",
+    "email": "E-mail",
+    "role": "Adgang",
+    "roleViewer": "Læser",
+    "roleEditor": "Redaktør",
+    "roleViewerHint": "Kan kun se.",
+    "roleEditorHint": "Kan tilføje posteringer og ændre egne.",
+    "invite": "Inviter",
+    "invitations": "Invitationer",
+    "invitedYou": "{{name}} har inviteret dig til {{account}}",
+    "accept": "Accepter",
+    "decline": "Afvis",
+    "pending": "Afventer svar",
+    "remove": "Fjern",
+    "noMembers": "Ingen andre har adgang",
+    "leave": "Forlad kontoen",
+    "leaveConfirm": "Forlad {{account}}? Du skal inviteres igen for at vende tilbage.",
+    "close": "Luk",
+    "failed": "Noget gik galt. Prøv igen.",
+    "errorUserNotFound": "Ingen bruger med denne e-mail",
+    "errorAlreadyMember": "Personen har allerede adgang eller en invitation",
+    "errorCannotInviteOwner": "Kontoen er allerede din"
   }
 }

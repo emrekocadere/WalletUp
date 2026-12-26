@@ -41,7 +41,8 @@
     "emptyFiltered": "Försök justera dina filter",
     "emptyUnfiltered": "Kom igång genom att lägga till din första transaktion",
     "deleteSuccess": "Transaktionen togs bort",
-    "deleteFailed": "Kunde inte ta bort transaktionen"
+    "deleteFailed": "Kunde inte ta bort transaktionen",
+    "addedBy": "Tillagd av {{name}}"
   },
   "stats": {
     "totalTransactions": "Totalt antal transaktioner",

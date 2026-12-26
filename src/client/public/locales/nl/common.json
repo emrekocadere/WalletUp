@@ -169,6 +169,7 @@
     "retry": "Opnieuw proberen",
     "shareOfSpending": "{{value}} van alle uitgaven",
     "netTransfers": "Netto overboekingen",
-    "netTransfersHint": "Tussen je eigen rekeningen"
+    "netTransfersHint": "Tussen je eigen rekeningen",
+    "shared": "Gedeeld"
   }
 }

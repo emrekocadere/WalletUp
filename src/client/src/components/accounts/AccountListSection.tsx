@@ -31,6 +31,11 @@ export const AccountListSection = ({ accounts, isLoading }: AccountListSectionPr
                     <div>
                       <p className="text-xs uppercase text-ink-muted">{typeLabel}</p>
                       <h2 className="text-2xl font-semibold text-white">{account.name}</h2>
+                      {account.isShared && (
+                        <span className="mt-1 inline-block rounded-full border border-accent/40 bg-accent/10 px-2.5 py-0.5 text-xs font-semibold text-accent-soft">
+                          {account.ownerName ? t('sharing.sharedBy', { name: account.ownerName }) : t('sharing.shared')}
+                        </span>
+                      )}
                     </div>
                     <span
                       className={`text-xs font-semibold uppercase px-3 py-1 border border-line rounded-full text-ink-muted bg-gradient-to-r ${typeMeta?.tone ?? 'from-white/5 to-white/10'}`}

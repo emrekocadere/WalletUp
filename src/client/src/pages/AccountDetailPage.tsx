@@ -16,6 +16,9 @@ import { EditTransactionModal } from '@/components/transactions/EditTransactionM
 import { AIInsightsSection } from '@/components/common/AIInsightsSection';
 import { useAIInsights } from '@/hooks/useAIInsights';
 import { accountsApi } from '@/api/endpoints/accounts.api';
+import { sharingApi } from '@/api/endpoints/sharing.api';
+import { ShareAccountModal } from '@/components/accounts/ShareAccountModal';
+import { canWriteTo, isOwnAccount } from '@/utils/accountAccess';
 import { transactionsApi } from '@/api/endpoints/transactions.api';
 import { AccountSummarySection } from '@/components/account-detail/AccountSummarySection';
 import type {
@@ -34,6 +37,7 @@ export const AccountDetailPage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
   const [showAddModal, setShowAddModal] = useState(false);
+  const [showShareModal, setShowShareModal] = useState(false);
   const [showTransferModal, setShowTransferModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
   const [showEditTransactionModal, setShowEditTransactionModal] = useState(false);
@@ -127,6 +131,8 @@ export const AccountDetailPage = () => {
   }
 
   const typeLabel = account.accountType.name;
+  const isOwner = isOwnAccount(account);
+  const canWrite = canWriteTo(account);
 
   return (
     <div className="min-h-screen bg-app">
@@ -144,6 +150,11 @@ export const AccountDetailPage = () => {
               </Link>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mt-1">{account.name}</h1>
               <p className="text-sm sm:text-base text-ink-muted">{t('accountDetailPage.subtitle')}</p>
+              {account.ownerName && (
+                <p className="mt-1 text-sm font-semibold text-accent-soft">
+                  {t('sharing.sharedBy', { name: account.ownerName })} · {t(`sharing.role${account.role}`)}
+                </p>
+              )}
             </div>
           </div>
 
@@ -154,10 +165,21 @@ export const AccountDetailPage = () => {
             isLoading={isLoading}
             isError={isError}
             showDemoNotice={false}
-            onAddTransaction={() => setShowAddModal(true)}
-            onTransfer={() => setShowTransferModal(true)}
-            onEditAccount={() => setShowEditModal(true)}
-            onDeleteAccount={async () => {
+            onAddTransaction={canWrite ? () => setShowAddModal(true) : undefined}
+            onTransfer={canWrite ? () => setShowTransferModal(true) : undefined}
+            onEditAccount={isOwner ? () => setShowEditModal(true) : undefined}
+            onShare={isOwner ? () => setShowShareModal(true) : undefined}
+            onLeave={isOwner ? undefined : async () => {
+              if (!window.confirm(t('sharing.leaveConfirm', { account: account.name }))) return;
+              try {
+                await sharingApi.leave(account.id);
+                window.location.href = '/accounts';
+              } catch (error) {
+                console.error('Leave error:', error);
+                setToast({ message: t('sharing.failed'), type: 'error' });
+              }
+            }}
+            onDeleteAccount={!isOwner ? undefined : async () => {
               try {
                 const result = await accountsApi.delete(account.id);
                 if (result.isSuccess) {
@@ -240,6 +262,15 @@ export const AccountDetailPage = () => {
       </main>
 
 
+      {showShareModal && (
+        <ShareAccountModal
+          accountId={account.id}
+          accountName={account.name}
+          onClose={() => setShowShareModal(false)}
+          onChanged={async () => setAccount(await accountsApi.getById(account.id))}
+        />
+      )}
+
       <AddTransactionModal
         isOpen={showAddModal}
         onClose={() => setShowAddModal(false)}
@@ -261,7 +292,7 @@ export const AccountDetailPage = () => {
       <TransferMoneyModal
         isOpen={showTransferModal}
         onClose={() => setShowTransferModal(false)}
-        accounts={accounts}
+        accounts={accounts.filter(canWriteTo)}
         fromAccountId={account.id}
         onSubmit={async (data) => {
           try {
