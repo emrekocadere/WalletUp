@@ -181,6 +181,7 @@
     "retry": "Tekrar dene",
     "shareOfSpending": "Tüm harcamaların {{value}} kadarı",
     "netTransfers": "Net transfer",
-    "netTransfersHint": "Kendi hesapların arasında"
+    "netTransfersHint": "Kendi hesapların arasında",
+    "shared": "Ortak"
   }
 }

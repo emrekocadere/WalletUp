@@ -78,5 +78,33 @@
     "quickOverview": "Kurzübersicht",
     "latestActivity": "Letzte Aktivität",
     "totalTransactions": "Insgesamt {{count}} Transaktionen"
+  },
+  "sharing": {
+    "shared": "Geteilt",
+    "sharedBy": "Geteilt von {{name}}",
+    "share": "Teilen",
+    "title": "{{account}} teilen",
+    "hint": "Lade jemanden mit WalletUp-Konto ein. Sichtbar nach Annahme.",
+    "email": "E-Mail",
+    "role": "Zugriff",
+    "roleViewer": "Betrachter",
+    "roleEditor": "Bearbeiter",
+    "roleViewerHint": "Kann nur ansehen.",
+    "roleEditorHint": "Kann Buchungen hinzufügen und eigene ändern.",
+    "invite": "Einladen",
+    "invitations": "Einladungen",
+    "invitedYou": "{{name}} hat dich zu {{account}} eingeladen",
+    "accept": "Annehmen",
+    "decline": "Ablehnen",
+    "pending": "Einladung offen",
+    "remove": "Entfernen",
+    "noMembers": "Noch niemand hat Zugriff",
+    "leave": "Konto verlassen",
+    "leaveConfirm": "{{account}} verlassen? Für die Rückkehr braucht es eine neue Einladung.",
+    "close": "Schließen",
+    "failed": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+    "errorUserNotFound": "Kein WalletUp-Nutzer mit dieser E-Mail",
+    "errorAlreadyMember": "Diese Person hat bereits Zugriff oder eine Einladung",
+    "errorCannotInviteOwner": "Dieses Konto gehört dir bereits"
   }
 }

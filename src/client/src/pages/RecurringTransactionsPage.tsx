@@ -9,6 +9,7 @@ import { RecurringTransactionModal } from '@/components/recurring/RecurringTrans
 import type { RecurringTransaction } from '@/types/model.types';
 import { getCurrencySymbol, formatNumber } from '@/utils/formatters';
 import { accountsApi } from '@/api/endpoints/accounts.api';
+import { canWriteTo } from '@/utils/accountAccess';
 import { recurringTransactionsApi } from '@/api/endpoints/recurringTransactions.api';
 
 export const RecurringTransactionsPage = () => {
@@ -228,7 +229,7 @@ export const RecurringTransactionsPage = () => {
       {isModalOpen && (
         <RecurringTransactionModal
           transaction={editingTransaction}
-          accounts={accounts}
+          accounts={accounts.filter(canWriteTo)}
           onClose={handleCloseModal}
           onSave={handleSave}
         />

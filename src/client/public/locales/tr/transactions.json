@@ -41,7 +41,8 @@
     "emptyFiltered": "Filtrelerinizi değiştirmeyi deneyin",
     "emptyUnfiltered": "İlk işleminizi ekleyerek başlayın",
     "deleteSuccess": "İşlem başarıyla silindi",
-    "deleteFailed": "İşlem silinemedi"
+    "deleteFailed": "İşlem silinemedi",
+    "addedBy": "{{name}} ekledi"
   },
   "stats": {
     "totalTransactions": "Toplam İşlem",

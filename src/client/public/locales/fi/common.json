@@ -163,6 +163,7 @@
     "retry": "Yritä uudelleen",
     "shareOfSpending": "{{value}} kaikista kuluista",
     "netTransfers": "Nettosiirrot",
-    "netTransfersHint": "Omien tiliesi välillä"
+    "netTransfersHint": "Omien tiliesi välillä",
+    "shared": "Jaettu"
   }
 }

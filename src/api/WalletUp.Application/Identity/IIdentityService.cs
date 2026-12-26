@@ -13,6 +13,8 @@ public interface IIdentityService
     Task<ResultT<TokenDto>> GoogleLogin(GoogleLoginCommand command);
     Task<ResultT<TokenDto>> Refresh(TokenDto tokenModel);
     Task<Result> DeleteUser(Guid userId);
+    Task<UserSummary?> FindUserByEmail(string email);
+    Task<IReadOnlyDictionary<Guid, UserSummary>> GetUsers(IEnumerable<Guid> userIds);
     Task<Result> Logout();
     Task<Result> CompleteOnboarding(Guid userId);
     Task<Result> ForgotPassword(string email);

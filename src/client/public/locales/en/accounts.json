@@ -96,5 +96,33 @@
     "selectBothAccounts": "Please select both accounts",
     "sameAccount": "Source and destination accounts must be different",
     "invalidAmount": "Please enter a valid amount"
+  },
+  "sharing": {
+    "shared": "Shared",
+    "sharedBy": "Shared by {{name}}",
+    "share": "Share",
+    "title": "Share {{account}}",
+    "hint": "Invite someone who already has a WalletUp account. They see it after accepting.",
+    "email": "E-mail",
+    "role": "Access",
+    "roleViewer": "Viewer",
+    "roleEditor": "Editor",
+    "roleViewerHint": "Can only look.",
+    "roleEditorHint": "Can add transactions and change the ones they added.",
+    "invite": "Invite",
+    "invitations": "Invitations",
+    "invitedYou": "{{name}} invited you to {{account}}",
+    "accept": "Accept",
+    "decline": "Decline",
+    "pending": "Invitation pending",
+    "remove": "Remove",
+    "noMembers": "Nobody else has access yet",
+    "leave": "Leave account",
+    "leaveConfirm": "Leave {{account}}? You will need a new invitation to return.",
+    "close": "Close",
+    "failed": "Something went wrong. Please try again.",
+    "errorUserNotFound": "No WalletUp user with this e-mail",
+    "errorAlreadyMember": "This person already has access or an invitation",
+    "errorCannotInviteOwner": "You already own this account"
   }
 }

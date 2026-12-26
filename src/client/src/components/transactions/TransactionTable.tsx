@@ -88,6 +88,9 @@ export const TransactionTable = ({
               <td className="px-6 py-4">
                 <div>
                   <p className="text-white font-medium">{transaction.title || t('table.untitled')}</p>
+                  {transaction.createdByName && (
+                    <p className="text-xs text-accent-soft">{t('table.addedBy', { name: transaction.createdByName })}</p>
+                  )}
                   {transaction.description && (
                     <p className="text-ink-faint text-sm">{transaction.description}</p>
                   )}
@@ -142,11 +145,13 @@ export const TransactionTable = ({
                 </span>
               </td>
               <td className="px-6 py-4 text-center relative">
-                <TransactionRowActions
-                  transaction={transaction}
-                  onEdit={handleEdit}
-                  onDelete={handleDelete}
-                />
+                {transaction.canModify !== false && (
+                  <TransactionRowActions
+                    transaction={transaction}
+                    onEdit={handleEdit}
+                    onDelete={handleDelete}
+                  />
+                )}
               </td>
             </tr>
           ))}
@@ -167,6 +172,9 @@ export const TransactionTable = ({
                   {transaction.title || t('table.untitled')}
                 </h3>
                 <p className="text-ink-muted text-xs">{formatDate(transaction.date)}</p>
+                {transaction.createdByName && (
+                  <p className="text-xs text-accent-soft">{t('table.addedBy', { name: transaction.createdByName })}</p>
+                )}
               </div>
               <div className="flex items-center gap-2">
                 <span
@@ -177,11 +185,13 @@ export const TransactionTable = ({
                   {transaction.transactionType?.name?.toLowerCase() === 'income' ? '+' : '-'}
                   {getCurrencySymbol(transaction.account?.currency?.iso4217Code)}{formatNumber(transaction.amount, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>
-                <TransactionRowActions
-                  transaction={transaction}
-                  onEdit={handleEdit}
-                  onDelete={handleDelete}
-                />
+                {transaction.canModify !== false && (
+                  <TransactionRowActions
+                    transaction={transaction}
+                    onEdit={handleEdit}
+                    onDelete={handleDelete}
+                  />
+                )}
               </div>
             </div>
 

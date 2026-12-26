@@ -17,5 +17,6 @@ public class RecurringTransactionDto
     public DateTime? EndDate { get; set; }
     public DateTime NextOccurrence { get; set; }
     public bool IsActive { get; set; }
+    public bool CanModify { get; set; }
     public DateTime CreatedAt { get; set; }
 }

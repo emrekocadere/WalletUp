@@ -4,7 +4,10 @@ using WalletUp.Domain.Common;
 using MediatR;
 using WalletUp.Application.Abstractions;
 using WalletUp.Application.Account.Dtos;
+using WalletUp.Application.Common;
 using WalletUp.Application.Common.Services;
+using WalletUp.Application.Identity;
+using WalletUp.Domain.Entities;
 
 namespace WalletUp.Application.Account.Queries.GetAccounts;
 
@@ -12,23 +15,26 @@ public class GetAccountsQueryHandler(
     IMapper mapper,
     IApplicationDbContext dbContext,
     IUserContext userContext,
-    IExchangeRateService exchangeRateService)
+    IExchangeRateService exchangeRateService,
+    IIdentityService identityService)
     :IRequestHandler<GetAccountsQuery,ResultT<GetAccountsResponse>>
 {
     public async Task<ResultT<GetAccountsResponse>> Handle(GetAccountsQuery request, CancellationToken cancellationToken)
     {
         var userId = userContext.UserId;
         var accounts = await dbContext.Accounts
-            .Where(x => x.UserId == userId)
+            .VisibleTo(userId)
             .Include(x => x.AccountType)
             .Include(x => x.Currency)
+            .Include(x => x.Members)
             .ToListAsync(cancellationToken);
 
+        var visible = dbContext.Accounts.VisibleTo(userId).Ids();
         var netAmountsByAccountId = await dbContext.Transactions
             .AsNoTracking()
             .Include(x => x.Account)
             .Include(x => x.TransactionType)
-            .Where(x => x.Account!.UserId == userId)
+            .Where(x => visible.Contains(x.AccountId))
             .GroupBy(x => x.AccountId)
             .Select(g => new
             {
@@ -42,6 +48,16 @@ public class GetAccountsQueryHandler(
         {
             accountDto.Balance = accounts.First(a => a.Id == accountDto.Id).InitialBalance
                 + netAmountsByAccountId.GetValueOrDefault(accountDto.Id);
+        }
+
+        var owners = await identityService.GetUsers(accounts.Where(x => x.UserId != userId).Select(x => x.UserId));
+        foreach (var accountDto in accountDtos)
+        {
+            var account = accounts.First(a => a.Id == accountDto.Id);
+            var accepted = account.Members!.Where(m => m.Status == AccountMemberStatus.Accepted).ToList();
+            accountDto.Role = account.UserId == userId ? "Owner" : accepted.First(m => m.UserId == userId).Role.ToString();
+            accountDto.IsShared = accepted.Count > 0;
+            accountDto.OwnerName = owners.TryGetValue(account.UserId, out var owner) ? owner.FullName : null;
         }
 
         var preferredCurrency = await dbContext.Preferences

@@ -96,5 +96,33 @@
     "selectBothAccounts": "Lütfen her iki hesabı da seçin",
     "sameAccount": "Gönderen ve alıcı hesap farklı olmalı",
     "invalidAmount": "Lütfen geçerli bir tutar girin"
+  },
+  "sharing": {
+    "shared": "Ortak",
+    "sharedBy": "{{name}} paylaştı",
+    "share": "Paylaş",
+    "title": "{{account}} hesabını paylaş",
+    "hint": "WalletUp hesabı olan birini davet et. Kabul edince hesabı görür.",
+    "email": "E-posta",
+    "role": "Yetki",
+    "roleViewer": "Görüntüleyen",
+    "roleEditor": "Düzenleyen",
+    "roleViewerHint": "Yalnızca görüntüler.",
+    "roleEditorHint": "İşlem ekler ve kendi eklediklerini değiştirebilir.",
+    "invite": "Davet et",
+    "invitations": "Davetler",
+    "invitedYou": "{{name}} seni {{account}} hesabına davet etti",
+    "accept": "Kabul et",
+    "decline": "Reddet",
+    "pending": "Davet bekliyor",
+    "remove": "Kaldır",
+    "noMembers": "Henüz kimsenin erişimi yok",
+    "leave": "Hesaptan ayrıl",
+    "leaveConfirm": "{{account}} hesabından ayrılınsın mı? Geri dönmek için yeniden davet gerekir.",
+    "close": "Kapat",
+    "failed": "Bir şeyler ters gitti. Tekrar dene.",
+    "errorUserNotFound": "Bu e-postayla kayıtlı kullanıcı yok",
+    "errorAlreadyMember": "Bu kişinin zaten erişimi ya da bekleyen daveti var",
+    "errorCannotInviteOwner": "Bu hesap zaten senin"
   }
 }

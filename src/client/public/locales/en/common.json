@@ -181,6 +181,7 @@
     "retry": "Try again",
     "shareOfSpending": "{{value}} of all spending",
     "netTransfers": "Net transfers",
-    "netTransfersHint": "Between your own accounts"
+    "netTransfersHint": "Between your own accounts",
+    "shared": "Shared"
   }
 }

@@ -163,6 +163,7 @@
     "retry": "Erneut versuchen",
     "shareOfSpending": "{{value}} aller Ausgaben",
     "netTransfers": "Netto-Umbuchungen",
-    "netTransfersHint": "Zwischen deinen Konten"
+    "netTransfersHint": "Zwischen deinen Konten",
+    "shared": "Geteilt"
   }
 }

@@ -96,5 +96,33 @@
     "selectBothAccounts": "Veuillez sélectionner les deux comptes",
     "sameAccount": "Les comptes source et destinataire doivent être différents",
     "invalidAmount": "Veuillez saisir un montant valide"
+  },
+  "sharing": {
+    "shared": "Partagé",
+    "sharedBy": "Partagé par {{name}}",
+    "share": "Partager",
+    "title": "Partager {{account}}",
+    "hint": "Invitez une personne inscrite sur WalletUp. Visible après acceptation.",
+    "email": "E-mail",
+    "role": "Accès",
+    "roleViewer": "Lecteur",
+    "roleEditor": "Éditeur",
+    "roleViewerHint": "Peut seulement consulter.",
+    "roleEditorHint": "Peut ajouter des opérations et modifier les siennes.",
+    "invite": "Inviter",
+    "invitations": "Invitations",
+    "invitedYou": "{{name}} vous invite sur {{account}}",
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "pending": "Invitation en attente",
+    "remove": "Retirer",
+    "noMembers": "Personne d'autre n'a accès",
+    "leave": "Quitter le compte",
+    "leaveConfirm": "Quitter {{account}} ? Une nouvelle invitation sera nécessaire.",
+    "close": "Fermer",
+    "failed": "Une erreur s'est produite. Réessayez.",
+    "errorUserNotFound": "Aucun utilisateur avec cet e-mail",
+    "errorAlreadyMember": "Cette personne a déjà un accès ou une invitation",
+    "errorCannotInviteOwner": "Ce compte est déjà le vôtre"
   }
 }

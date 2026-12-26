@@ -10,10 +10,11 @@ public class Transaction
     public double Amount { get; set; }
     public string? Title { get; set; }
     public string? Description { get; set; }
+    // Null for rows created before accounts could be shared; those belong to the account owner.
+    public Guid? CreatedByUserId { get; set; }
 
     public TransactionType? TransactionType { get; set; }
     public Account? Account { get; set; }
     public Category? Category { get; set; }
 
-    public bool CanDelete(Guid userId) => Account?.UserId == userId;
 }

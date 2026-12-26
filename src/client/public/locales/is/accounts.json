@@ -78,5 +78,33 @@
     "quickOverview": "Fljótlegt yfirlit",
     "latestActivity": "Nýjasta hreyfing",
     "totalTransactions": "Alls {{count}} færslur"
+  },
+  "sharing": {
+    "shared": "Sameiginlegur",
+    "sharedBy": "{{name}} deildi",
+    "share": "Deila",
+    "title": "Deila {{account}}",
+    "hint": "Bjóddu einhverjum með WalletUp-aðgang. Sést eftir samþykki.",
+    "email": "Netfang",
+    "role": "Aðgangur",
+    "roleViewer": "Skoðandi",
+    "roleEditor": "Ritstjóri",
+    "roleViewerHint": "Getur aðeins skoðað.",
+    "roleEditorHint": "Getur bætt við færslum og breytt eigin.",
+    "invite": "Bjóða",
+    "invitations": "Boð",
+    "invitedYou": "{{name}} bauð þér á {{account}}",
+    "accept": "Samþykkja",
+    "decline": "Hafna",
+    "pending": "Boð í bið",
+    "remove": "Fjarlægja",
+    "noMembers": "Enginn annar hefur aðgang",
+    "leave": "Yfirgefa reikning",
+    "leaveConfirm": "Yfirgefa {{account}}? Nýtt boð þarf til að snúa aftur.",
+    "close": "Loka",
+    "failed": "Eitthvað fór úrskeiðis. Reyndu aftur.",
+    "errorUserNotFound": "Enginn notandi með þetta netfang",
+    "errorAlreadyMember": "Þessi aðili hefur þegar aðgang eða boð",
+    "errorCannotInviteOwner": "Þú átt þennan reikning nú þegar"
   }
 }

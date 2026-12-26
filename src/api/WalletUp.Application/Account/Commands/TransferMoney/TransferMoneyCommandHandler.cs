@@ -2,6 +2,7 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using WalletUp.Application.Abstractions;
 using WalletUp.Application.Account.Dtos;
+using WalletUp.Application.Common;
 using WalletUp.Application.Common.Services;
 using WalletUp.Domain.Common;
 
@@ -24,11 +25,13 @@ public class TransferMoneyCommandHandler(
         var currentUserId = userContext.UserId;
 
         var fromAccount = await dbContext.Accounts
+            .EditableBy(currentUserId)
             .Include(x => x.Currency)
-            .FirstOrDefaultAsync(x => x.Id == request.FromAccountId && x.UserId == currentUserId, cancellationToken);
+            .FirstOrDefaultAsync(x => x.Id == request.FromAccountId, cancellationToken);
         var toAccount = await dbContext.Accounts
+            .EditableBy(currentUserId)
             .Include(x => x.Currency)
-            .FirstOrDefaultAsync(x => x.Id == request.ToAccountId && x.UserId == currentUserId, cancellationToken);
+            .FirstOrDefaultAsync(x => x.Id == request.ToAccountId, cancellationToken);
 
         if (fromAccount is null || toAccount is null)
             return Errors.NotFound("Account");
@@ -65,6 +68,8 @@ public class TransferMoneyCommandHandler(
             return Errors.UnexpectedError;
 
         var now = DateTime.UtcNow;
+        // Members of one account must not learn the name of an account that belongs to somebody else.
+        var sameOwner = fromAccount.UserId == toAccount.UserId;
 
         dbContext.Transactions.Add(new Domain.Entities.Transaction
         {
@@ -73,7 +78,8 @@ public class TransferMoneyCommandHandler(
             TransactionTypeId = expenseType.Id,
             Amount = request.Amount,
             Title = "Transfer",
-            Description = request.Description ?? $"Transfer to {toAccount.Name}",
+            Description = request.Description ?? (sameOwner ? $"Transfer to {toAccount.Name}" : "Transfer"),
+            CreatedByUserId = currentUserId,
             Date = now
         });
 
@@ -84,7 +90,8 @@ public class TransferMoneyCommandHandler(
             TransactionTypeId = incomeType.Id,
             Amount = amountCredited,
             Title = "Transfer",
-            Description = request.Description ?? $"Transfer from {fromAccount.Name}",
+            Description = request.Description ?? (sameOwner ? $"Transfer from {fromAccount.Name}" : "Transfer"),
+            CreatedByUserId = currentUserId,
             Date = now
         });
 

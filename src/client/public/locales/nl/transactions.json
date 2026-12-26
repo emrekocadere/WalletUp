@@ -41,7 +41,8 @@
     "emptyFiltered": "Probeer je filters aan te passen",
     "emptyUnfiltered": "Begin met het toevoegen van je eerste transactie",
     "deleteSuccess": "Transactie succesvol verwijderd",
-    "deleteFailed": "Transactie verwijderen mislukt"
+    "deleteFailed": "Transactie verwijderen mislukt",
+    "addedBy": "Toegevoegd door {{name}}"
   },
   "stats": {
     "totalTransactions": "Totaal transacties",

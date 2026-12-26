@@ -14,6 +14,7 @@ export interface ResultT<T> extends Result {
 }
 
 export interface ApiError {
+  errorId?: string;
     message: string;
     errors?: Record<string, string[]>;
     statusCode?: number;

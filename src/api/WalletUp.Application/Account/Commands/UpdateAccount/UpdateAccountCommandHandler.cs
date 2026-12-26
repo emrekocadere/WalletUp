@@ -16,7 +16,7 @@ public class UpdateAccountCommandHandler(
     {
         var currentUserId = userContext.UserId;
 
-        var account = await dbContext.Accounts.FindAsync(request.Id, cancellationToken);
+        var account = await dbContext.Accounts.FindAsync(new object[] { request.Id }, cancellationToken);
 
         if (account is null)
         {

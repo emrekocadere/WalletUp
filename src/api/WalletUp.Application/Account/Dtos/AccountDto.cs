@@ -13,5 +13,11 @@ public class AccountDto
     // Multiplies an amount in this account's currency into the preferred currency. Set by GetAccounts only.
     public double? RateToPreferred { get; set; }
     public DateTime CreatedAt { get; set; }
+    // What the current user may do: "Owner", "Editor" or "Viewer".
+    public string? Role { get; set; }
+    // True when somebody other than the owner has access.
+    public bool IsShared { get; set; }
+    // Set only on accounts owned by somebody else.
+    public string? OwnerName { get; set; }
     
 }

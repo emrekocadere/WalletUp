@@ -34,6 +34,7 @@ export const AccountTable = ({ rows, onSelect }: AccountTableProps) => {
                   <button type="button" onClick={() => onSelect(account.id)} className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap text-sm font-extrabold hover:text-accent-soft">
                     <span aria-hidden="true" className="h-2.5 w-2.5 flex-none rounded-[3px]" style={{ background: color }} />
                     {account.name}
+                    {account.isShared && <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[11px] font-semibold text-accent-soft">{t('dashboard.shared')}</span>}
                     <span aria-hidden="true" className="text-ink-faint">›</span>
                   </button>
                 </th>

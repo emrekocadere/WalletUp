@@ -1,3 +1,4 @@
+using WalletUp.Application.Common;
 using System.Globalization;
 using AutoMapper;
 using MediatR;
@@ -25,6 +26,7 @@ public class GetInsightQueryHandler(
     public async Task<ResultT<InsightDto>> Handle(GetInsightQuery request, CancellationToken cancellationToken)
     {
         var userId = userContext.UserId;
+        var visible = dbContext.Accounts.VisibleTo(userId).Ids();
         var cacheKey = $"insights:{userId}:{request.TaskName}";
         var cachedInsight = await cacheService.GetAsync<InsightDto>(cacheKey);
         if (cachedInsight is not null)
@@ -39,14 +41,14 @@ public class GetInsightQueryHandler(
             .Include(x => x.Country)
             .FirstOrDefaultAsync(x => x.UserId == userId, cancellationToken);
         var accounts = await dbContext.Accounts
-            .Where(x => x.UserId == userId)
+            .VisibleTo(userId)
             .Include(x => x.AccountType)
             .Include(x => x.Currency)
             .ToListAsync(cancellationToken);
         var transactions = await dbContext.Transactions
             .AsNoTracking()
             .Include(x => x.Account)
-            .Where(x => x.Account!.UserId == userId && x.Category!.Name != Domain.Entities.Category.TransferName)
+            .Where(x => visible.Contains(x.AccountId) && x.Category!.Name != Domain.Entities.Category.TransferName)
             .Include(x => x.TransactionType)
             .Include(x => x.Category)
             .ToListAsync(cancellationToken);

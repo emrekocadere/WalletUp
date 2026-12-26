@@ -142,6 +142,30 @@ namespace CashCat.Infstructre.Persistence.Migrations
                     b.ToTable("Accounts");
                 });
 
+            modelBuilder.Entity("WalletUp.Domain.Entities.AccountMember", b =>
+                {
+                    b.Property<Guid>("AccountId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Role")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.HasKey("AccountId", "UserId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AccountMembers");
+                });
+
             modelBuilder.Entity("WalletUp.Domain.Entities.AccountType", b =>
                 {
                     b.Property<Guid>("Id")
@@ -412,6 +436,9 @@ namespace CashCat.Infstructre.Persistence.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<Guid?>("CreatedByUserId")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("Description")
                         .HasColumnType("text");
 
@@ -463,6 +490,9 @@ namespace CashCat.Infstructre.Persistence.Migrations
                         .HasColumnType("double precision");
 
                     b.Property<Guid>("CategoryId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("CreatedByUserId")
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("Date")
@@ -695,6 +725,23 @@ namespace CashCat.Infstructre.Persistence.Migrations
                     b.Navigation("Currency");
                 });
 
+            modelBuilder.Entity("WalletUp.Domain.Entities.AccountMember", b =>
+                {
+                    b.HasOne("WalletUp.Domain.Entities.Account", "Account")
+                        .WithMany("Members")
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("WalletUp.Infstructre.Identity.Models.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Account");
+                });
+
             modelBuilder.Entity("WalletUp.Domain.Entities.ChatMessage", b =>
                 {
                     b.HasOne("WalletUp.Infstructre.Identity.Models.ApplicationUser", null)
@@ -833,6 +880,8 @@ namespace CashCat.Infstructre.Persistence.Migrations
             modelBuilder.Entity("WalletUp.Domain.Entities.Account", b =>
                 {
                     b.Navigation("Goals");
+
+                    b.Navigation("Members");
 
                     b.Navigation("Transactions");
                 });

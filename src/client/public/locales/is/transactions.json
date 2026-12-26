@@ -41,7 +41,8 @@
     "emptyFiltered": "Prófaðu að breyta síunum þínum",
     "emptyUnfiltered": "Byrjaðu á að bæta við fyrstu færslunni þinni",
     "deleteSuccess": "Færslu var eytt",
-    "deleteFailed": "Ekki tókst að eyða færslu"
+    "deleteFailed": "Ekki tókst að eyða færslu",
+    "addedBy": "{{name}} bætti við"
   },
   "stats": {
     "totalTransactions": "Færslur samtals",
