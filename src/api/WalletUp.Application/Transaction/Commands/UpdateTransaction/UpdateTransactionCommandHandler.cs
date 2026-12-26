@@ -28,6 +28,13 @@ public class UpdateTransactionCommandHandler(
             transaction.Description = request.Description;
         }
 
+        if (request.Amount != null)
+        {
+            if (request.Amount <= 0)
+                return Errors.InvalidTransaction;
+            transaction.Amount = request.Amount.Value;
+        }
+
         if (request.CategoryId != null)
         {
             transaction.CategoryId= request.CategoryId.Value;
